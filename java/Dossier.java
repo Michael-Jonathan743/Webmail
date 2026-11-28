@@ -32,8 +32,8 @@ public class Dossier extends HttpServlet
 		props.put("mail.imap.ssl.enable", "false");
 		Session session = Session.getInstance(props);
 		
-		String username="mialy";
-		String password="popolila";
+		String username="jonathan";
+		String password="foufoune doree";
 		try {
 		Store store = session.getStore("imap");
 		store.connect("localhost", 143, username, password);
