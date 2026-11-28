@@ -13,6 +13,7 @@
 
 	<div class="sidebar">
     	<h2>Webmail</h2>
+		<a href="sendMail.jsp">New Mail</a><br>
 	   <a href="dossier?folder=INBOX">📥 Inbox</a><br>
 	   <a href="dossier?folder=INBOX.Sent">📤 Sent</a><br>
 	   <a href="dossier?folder=INBOX.Drafts">📝 Drafts</a><br>
