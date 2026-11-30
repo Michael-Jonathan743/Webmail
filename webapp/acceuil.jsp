@@ -1,3 +1,4 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -59,6 +60,14 @@
 		        	<td><%= msg.getFrom()[0] %></td>
 		            <td><%= msg.getSubject().toString() %></td>
 		            <td><%= msg.getSentDate().toString() %></td>
+					<td>
+			            <form method="post" action="afficher.jsp">		<!--  -->
+			            	<input type="hidden" name="id" value= "<%=uid%>">
+			            	<input type="hidden" name="folder" value="<%= folder %>">
+			            	<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">	<!--  -->
+			            	<button type="submit">Ouvrir le message</button>		<!--  -->            	
+			            </form>	<!--  -->
+			        </td>
 		            <td>
 		            	<a href="Appel.jsp?me=brady&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>
 		            </td>
