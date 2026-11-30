@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -79,7 +78,9 @@
 			            	<button type="submit">Supprimer le message</button>	
 			            		<!--  -->            	
 			            </form>	
-			            <a href="Appel.jsp?me=mialy&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>
+			            <a href="Appel.jsp?me=mialy&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">
+			            	<img src="pexels-phone.jpg" alt="Description" width="60" height="50">
+			            </a>
 			        </td>
 		        </tr>
 	
