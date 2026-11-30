@@ -1,3 +1,4 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -25,6 +26,13 @@
 		</div>
 		<div class="content">
 	        <%
+		        Utilisateur currentUser = (Utilisateur) session.getAttribute("utilisateur");
+		        String myUsername = "inconnu";
+		        
+		        if (currentUser != null) {
+		            myUsername = currentUser.getUsername();
+		        }
+		        
 		        String folder = request.getParameter("folder");
 		        if (folder == null || folder.isEmpty()) 
 		        {
@@ -53,6 +61,7 @@
 		            	String fromRaw = msg.getFrom()[0].toString();
 						String fromUser = fromRaw;
 						int atPos = fromRaw.indexOf("@");
+
 						if (atPos > 0) {
 							int start = fromRaw.lastIndexOf("<", atPos) + 1;
 							fromUser = fromRaw.substring(start, atPos);
@@ -69,18 +78,8 @@
 			            	<input type="hidden" name="folder" value="<%= folder %>">
 			            	<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">	<!--  -->
 			            	<button type="submit">Ouvrir le message</button>	
-			            		<!--  -->            	
+			            	<a href="Appel.jsp?to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>	<!--  -->            	
 			            </form>	<!--  -->
-			            <form method="post" action="supprimer">		<!--  -->
-			            	<input type="hidden" name="id" value= "<%=uid%>">
-			            	<input type="hidden" name="folder" value="<%= folder %>">
-			            	<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">	<!--  -->
-			            	<button type="submit">Supprimer le message</button>	
-			            		<!--  -->            	
-			            </form>	
-			            <a href="Appel.jsp?me=mialy&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">
-			            	<img src="pexels-phone.jpg" alt="Description" width="60" height="50">
-			            </a>
 			        </td>
 		        </tr>
 	
