@@ -32,16 +32,18 @@ public class Dossier extends HttpServlet
 		props.put("mail.imap.ssl.enable", "false");
 		Session session = Session.getInstance(props);
 		
-		String username="jonathan";
-		String password="foufoune doree";
-		try {
-		Store store = session.getStore("imap");
-		store.connect("localhost", 143, username, password);
-		Folder folder = store.getFolder(dossier);
-		folder.open(Folder.READ_ONLY);
-		Message[] messages = folder.getMessages();
-		request.setAttribute("messages", messages);
-		request.getRequestDispatcher("acceuil.jsp").forward(request, response);
+		String username="mialy";
+		String password="popolila";
+		try 
+		{
+			Store store = session.getStore("imap");
+			store.connect("localhost", 143, username, password);
+			Folder folder = store.getFolder(dossier);
+			folder.open(Folder.READ_ONLY);
+			Message[] messages = folder.getMessages();
+			request.setAttribute("messages", messages);
+			request.setAttribute("mailFolder", folder);		
+			request.getRequestDispatcher("acceuil.jsp").forward(request, response);	//novaiko
 		}
 		catch(Exception e)
 		{
