@@ -70,8 +70,16 @@
 			            	<input type="hidden" name="folder" value="<%= folder %>">
 			            	<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">	<!--  -->
 			            	<button type="submit">Ouvrir le message</button>	
-			            	<a href="Appel.jsp?me=mialy&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>	<!--  -->            	
+			            		<!--  -->            	
 			            </form>	<!--  -->
+			            <form method="post" action="supprimer">		<!--  -->
+			            	<input type="hidden" name="id" value= "<%=uid%>">
+			            	<input type="hidden" name="folder" value="<%= folder %>">
+			            	<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">	<!--  -->
+			            	<button type="submit">Supprimer le message</button>	
+			            		<!--  -->            	
+			            </form>	
+			            <a href="Appel.jsp?me=mialy&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>
 			        </td>
 		        </tr>
 	
