@@ -33,6 +33,11 @@ function connectWebSocket() {
 		const firstPipe = data.indexOf("|");
 		if (firstPipe === -1) return;
 		const sender = data.substring(0, firstPipe);
+		
+		if (sender === "error") {
+			log("Erreur serveur : " + data);
+		}
+
 
 		const rest = data.substring(firstPipe + 1);
 		const secondPipe = rest.indexOf("|");
