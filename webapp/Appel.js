@@ -83,12 +83,12 @@ function initPeerConnection() {
 	};
 
 	pc.ontrack = (event) => {
-		console.log("Flux distant reçu");
+		console.log("Flux distant recu");
 		document.getElementById("remoteVideo").srcObject = event.streams[0];
 	};
 
 	pc.onconnectionstatechange = () => {
-		console.log("État connexion :", pc.connectionState);
+		console.log("Toe-pifandraisana :", pc.connectionState);
 		setStatus("Connexion : " + pc.connectionState);
 	};
 }
@@ -134,7 +134,7 @@ function hangup() {
 	document.getElementById("remoteVideo").srcObject = null;
 	document.getElementById("callButton").disabled = false;
 	document.getElementById("hangupButton").disabled = true;
-	setStatus("Appel terminé");
+	setStatus("Tapitra ny antso");
 }
 
 window.onload = () => {
