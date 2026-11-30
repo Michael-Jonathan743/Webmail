@@ -45,6 +45,7 @@
 		            <th class="topline">Expéditeur</th>
 		            <th class="topline">Sujet</th>
 		            <th class="topline">Date</th>
+		            <th class="topline">Action</th>
 		        </tr>
 	
 		        <%
@@ -68,12 +69,10 @@
 			            	<input type="hidden" name="id" value= "<%=uid%>">
 			            	<input type="hidden" name="folder" value="<%= folder %>">
 			            	<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">	<!--  -->
-			            	<button type="submit">Ouvrir le message</button>		<!--  -->            	
+			            	<button type="submit">Ouvrir le message</button>	
+			            	<a href="Appel.jsp?me=mialy&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>	<!--  -->            	
 			            </form>	<!--  -->
 			        </td>
-		            <td>
-		            	<a href="Appel.jsp?me=brady&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>
-		            </td>
 		        </tr>
 	
 		        <%
