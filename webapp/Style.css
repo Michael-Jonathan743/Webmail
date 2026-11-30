@@ -1,0 +1,48 @@
+@charset "UTF-8";
+.mainbox {
+	display: flex;
+	gap: 20px;
+	border: 1px solid black;
+}
+
+.sidebar {
+	display: flex;
+	flex-direction: column;
+	width: 200px;
+	flex-shrink: 0;
+	border: 1px solid red;
+	padding: 20px;
+	gap: 5px;
+	background-color: rgb(255,255,230);
+}
+
+.content {
+	flex: 1;
+	border: 1px solid blue;
+}
+
+table.inboxtable{
+	width: 100%;
+	border: 1px solid black;
+}
+
+th, td {
+  border: 1px solid black;
+  height: 15px;
+  padding: 15px;
+}
+
+th.topline {
+	width: 27%;
+}
+
+a.inboxlink {
+	width: 100%;
+	border: 1px solid black;
+	border-radius: 20px;
+}
+h2.hwebmail {
+	border: 1px solid black;
+	flex: 1;
+	background-color: rgb(255,200,100);
+}

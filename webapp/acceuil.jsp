@@ -7,57 +7,68 @@
 <head>
     <meta charset="UTF-8">
     <title>Webmail</title>
+    <link rel="stylesheet" href="Style.css">
 </head>
 
 <body>
-
-	<div class="sidebar">
-    	<h2>Webmail</h2>
-		<a href="sendMail.jsp">New Mail</a><br>
-	   <a href="dossier?folder=INBOX">📥 Inbox</a><br>
-	   <a href="dossier?folder=INBOX.Sent">📤 Sent</a><br>
-	   <a href="dossier?folder=INBOX.Drafts">📝 Drafts</a><br>
-	   <a href="dossier?folder=INBOX.Trash">🗑 Trash</a><br>
-	   <a href="dossier?folder=Junk">🚫 Spam</a><br>
-	   <a href="dossier?folder=Archive">📁 Archive</a><br>
-	</div>
-	<div class="content">
-        <%
-	        String folder = request.getParameter("folder");
-	        if (folder == null || folder.isEmpty()) 
-	        {
-	            folder = "INBOX";
-	        }
-	        
-	        jakarta.mail.Message[] messages = (jakarta.mail.Message[]) request.getAttribute("messages");
-	        if (messages == null) 
-	        {
-	            messages = new Message[0];
-	        }
-	        %>
-	        <table border="1">
-	        <tr>
-	            <th>Expéditeur</th>
-	            <th>Sujet</th>
-	            <th>Date</th>
-	        </tr>
-
+	<main class="mainbox">
+		<div class="sidebar">
+			<h2 class="hwebmail">Webmail</h2>
+			<a href="sendMail.jsp" class="inboxlink">New Mail</a><br>
+			<a href="dossier?folder=INBOX" class="inboxlink">📥 Inbox</a><br>
+			<a href="dossier?folder=INBOX.Sent" class="inboxlink">📤 Sent</a><br>
+			<a href="dossier?folder=INBOX.Drafts" class="inboxlink">📝 Drafts</a><br>
+			<a href="dossier?folder=INBOX.Trash" class="inboxlink">🗑 Trash</a><br>
+			<a href="dossier?folder=Junk" class="inboxlink">🚫 Spam</a><br>
+			<a href="dossier?folder=Archive" class="inboxlink">📁 Archive</a><br>
+		</div>
+		<div class="content">
 	        <%
-	            for (Message msg : messages) {
-	        %>
-
-	        <tr>
-	        	<td><%= msg.getFrom()[0] %></td>
-	            <td><%= msg.getSubject().toString() %></td>
-	            <td><%= msg.getSentDate().toString() %></td>
-	        </tr>
-
-	        <%
-	            }
-	        %>
-	    </table>
-	    <h2>Dossier : <%=folder%></h2>
-    </div>
-
+		        String folder = request.getParameter("folder");
+		        if (folder == null || folder.isEmpty()) 
+		        {
+		            folder = "INBOX";
+		        }
+		        
+		        jakarta.mail.Message[] messages = (jakarta.mail.Message[]) request.getAttribute("messages");
+		        if (messages == null) 
+		        {
+		            messages = new Message[0];
+		        }
+		     %>
+		        <table class="inboxtable" border="1">
+		        <tr>
+		            <th class="topline">Expéditeur</th>
+		            <th class="topline">Sujet</th>
+		            <th class="topline">Date</th>
+		        </tr>
+	
+		        <%
+		            for (Message msg : messages) {
+		            	String fromRaw = msg.getFrom()[0].toString();
+						String fromUser = fromRaw;
+						int atPos = fromRaw.indexOf("@");
+						if (atPos > 0) {
+							int start = fromRaw.lastIndexOf("<", atPos) + 1;
+							fromUser = fromRaw.substring(start, atPos);
+						}
+		        %>
+	
+		        <tr>
+		        	<td><%= msg.getFrom()[0] %></td>
+		            <td><%= msg.getSubject().toString() %></td>
+		            <td><%= msg.getSentDate().toString() %></td>
+		            <td>
+		            	<a href="Appel.jsp?me=brady&to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>
+		            </td>
+		        </tr>
+	
+		        <%
+		            }
+		        %>
+		    </table>
+		    <h2>Dossier : <%=folder%></h2>
+	    </div>
+	</main>
 </body>
 </html>
