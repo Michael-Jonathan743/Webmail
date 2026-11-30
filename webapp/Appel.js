@@ -4,6 +4,7 @@ let ws;
 
 const MY_USER = "jonathan";
 const TARGET_USER = "mialy";
+let currentTarget = TARGET_USER;
 const WS_URL = "ws://" + window.location.host + "/Webmail/signal";
 
 function setStatus(msg) {
@@ -29,7 +30,6 @@ function connectWebSocket() {
 
 	ws.onmessage = async (event) => {
 		const data = event.data;
-		console.log("Donnee: " + data);
 		const firstPipe = data.indexOf("|");
 		if (firstPipe === -1) return;
 		const sender = data.substring(0, firstPipe);
@@ -42,14 +42,13 @@ function connectWebSocket() {
 
 		console.log("De :", sender, "| Type :", type);
 
-		console.log("Message reçu :", type, payload);
-
 		if (type === "offer") {
-			setStatus("Antso miditra...");
+			currentTarget = sender;
+			setStatus("Antso miditra de " + sender + "...");
 			await pc.setRemoteDescription(new RTCSessionDescription(payload));
 			const answer = await pc.createAnswer();
 			await pc.setLocalDescription(answer);
-			ws.send(TARGET_USER + "|answer|" + JSON.stringify(answer));
+			ws.send(currentTarget + "|answer|" + JSON.stringify(answer));
 			setStatus("Antso voaray");
 		}
 		else if (type === "answer") {
@@ -78,7 +77,8 @@ function initPeerConnection() {
 
 	pc.onicecandidate = (event) => {
 		if (event.candidate) {
-			ws.send(TARGET_USER + "|ice|" + JSON.stringify(event.candidate));
+			// On envoie nos candidats à notre interlocuteur actuel
+			ws.send(currentTarget + "|ice|" + JSON.stringify(event.candidate));
 		}
 	};
 
@@ -105,7 +105,7 @@ async function startCall() {
 
 		const offer = await pc.createOffer();
 		await pc.setLocalDescription(offer);
-		ws.send(TARGET_USER + "|offer|" + JSON.stringify(offer));
+		ws.send(currentTarget + "|offer|" + JSON.stringify(offer));
 
 		document.getElementById("callButton").disabled = true;
 		document.getElementById("hangupButton").disabled = false;
@@ -118,7 +118,7 @@ async function startCall() {
 
 function hangup() {
 	try {
-		ws.send(TARGET_USER + "|hangup|{}");
+		ws.send(currentTarget + "|hangup|{}");
 	}
 	catch (e) {}
 
