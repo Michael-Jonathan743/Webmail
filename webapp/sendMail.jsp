@@ -3,7 +3,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Send your mail</title>
+<title>Alefaso ny Hafatrao</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
