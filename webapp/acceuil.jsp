@@ -31,6 +31,8 @@
 		        {
 		            folder = "INBOX";
 		        }
+				Folder mailFolder= (Folder) request.getAttribute("mailFolder");	//nampiako
+		        UIDFolder uidFolder= (UIDFolder) mailFolder; //nampiako
 		        
 		        jakarta.mail.Message[] messages = (jakarta.mail.Message[]) request.getAttribute("messages");
 		        if (messages == null) 
@@ -47,6 +49,7 @@
 	
 		        <%
 		            for (Message msg : messages) {
+						long uid = uidFolder.getUID(msg);	//nampiako
 		            	String fromRaw = msg.getFrom()[0].toString();
 						String fromUser = fromRaw;
 						int atPos = fromRaw.indexOf("@");
