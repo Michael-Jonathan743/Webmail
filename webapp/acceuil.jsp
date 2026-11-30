@@ -21,6 +21,7 @@
 			<a href="dossier?folder=INBOX.Trash" class="inboxlink">🗑 Trash</a><br>
 			<a href="dossier?folder=Junk" class="inboxlink">🚫 Spam</a><br>
 			<a href="dossier?folder=Archive" class="inboxlink">📁 Archive</a><br>
+			<div class="vide"></div>
 		</div>
 		<div class="content">
 	        <%

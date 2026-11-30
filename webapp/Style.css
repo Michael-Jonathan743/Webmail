@@ -43,6 +43,9 @@ a.inboxlink {
 }
 h2.hwebmail {
 	border: 1px solid black;
-	flex: 1;
 	background-color: rgb(255,200,100);
+}
+
+.vide {
+	flex: 1;
 }
