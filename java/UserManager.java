@@ -3,6 +3,8 @@ import javax.xml.parsers.*;
 import java.io.File;
 import java.util.ArrayList;
 
+import classe.Utilisateur;
+
 public class UserManager {
 	private ArrayList<Utilisateur> utilisateurs;
 	private String XMLFile;
