@@ -34,8 +34,11 @@ th, td {
 
 th.topline {
 	width: 27%;
+	background-color: yellow;
 }
-
+th, td {
+	background-color: rgb(255,255,200);
+}
 a.inboxlink {
 	width: 100%;
 	border: 1px solid black;
@@ -49,3 +52,16 @@ h2.hwebmail {
 .vide {
 	flex: 1;
 }
+
+td.action_column {
+	padding: 10px;
+}
+#action_button {
+	width: 100px;
+}
+.open_button {}
+/*.phone {
+	border: 2px solid rgb(200,120,120);
+	border-radius: 20px;
+	color: rgb(255,200,190);
+}*/

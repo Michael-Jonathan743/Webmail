@@ -22,7 +22,7 @@
 	    
 	    Session sessionMail = Session.getInstance(props);
 	    Store store = sessionMail.getStore("imap");
-	    store.connect("localhost", 143, "mialy", "popolila");
+	    store.connect("localhost", 143, "brady", "rhbl8250");
 	    
 	    Folder folder = store.getFolder(nom_folder);
 	    folder.open(Folder.READ_ONLY);

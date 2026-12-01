@@ -3,7 +3,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
-	<title>Appel Vidéo WebRTC</title>
+	<title>Antso hifankahitana</title>
 	<style>
 		body { font-family: sans-serif; text-align: center; }
 		.videos { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
@@ -14,39 +14,27 @@
 </head>
 <body>
 
-	<h2>Appel Vidéo</h2>
+	<h2>Antso hifankahitana</h2>
 
 	<div class="videos">
 		<div>
-			<p>Vous</p>
-			<video id="localVideo" autoplay playsinline></video>
+			<p>Izaho</p>
+			<video id="localVideo" autoplay muted playsinline></video>
 		</div>
 		<div>
-			<p>Votre correspondant</p>
+			<p>Izy</p>
 			<video id="remoteVideo" autoplay playsinline></video>
 		</div>
 	</div>
 
-	<button id="callButton">Appeler</button>
-	<button id="hangupButton" disabled>Raccrocher</button>
+	<button id="callButton">Antsoina</button>
+	<button id="hangupButton" disabled>Tapahina</button>
 
-	<p id="status">Statut : en attente</p>
+	<p id="status">Toe-javatra : eo ampiandrasana</p>
 
-	<% 
-		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
-		String nomUtilisateur = (user != null) ? user.getUsername() : "inconnu";
-	%>
-
-	<script>
-		const params = new URLSearchParams(window.location.search);
-
-		window.MY_USER = "<%= nomUtilisateur %>"; 
-		window.TARGET_USER = new URLSearchParams(window.location.search).get("to");
-		
-		window.SERVER_IP = "10.184.92.207";
-	</script>
+	<script src="Appel.js" defer></script>
 	
-	<script src="Appel.js"></script>
+	<a href="acceuil.jsp">Miverina</a>	
 
 </body>
 </html>
