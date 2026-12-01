@@ -53,10 +53,10 @@
 					<input type="hidden" name="folder" id="folderMail">
 					<input type="hidden" name="nom" id="nomMail">
 			</form>
-			<div>
+			<div class="folderHeader">
 				<h2><%=folder%></h2>
 				<a href="chat.jsp?pseudo=<%= URLEncoder.encode(myUsername, "UTF-8") %>">
-					<img alt="Chat" src="images/chat.png" width="75px">
+					<img class="chaticon" alt="Chat" src="images/chat.png" ">
 				</a>
 				
 			</div>
