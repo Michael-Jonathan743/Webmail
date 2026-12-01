@@ -1,9 +1,11 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%@ page import="classe.Utilisateur" %>
 <!DOCTYPE html>
 <html>
 <head>
 	<meta charset="UTF-8">
-	<title>Appel Vidéo WebRTC</title>
+	<title>Antso Video</title>
 	<style>
 		body { font-family: sans-serif; text-align: center; }
 		.videos { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
@@ -14,28 +16,33 @@
 </head>
 <body>
 
-	<h2>Appel Vidéo</h2>
+	<h2>Antso Video</h2>
 
 	<div class="videos">
 		<div>
-			<p>Vous</p>
+		<% 
+			Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
+			String nomUtilisateur = (user != null) ? user.getUsername() : "tsy fantatra";
+		%>
+			<p><%= nomUtilisateur %></p>
 			<video id="localVideo" autoplay playsinline></video>
 		</div>
 		<div>
-			<p>Votre correspondant</p>
+		<%
+			String cible = (String) request.getAttribute("cible");
+			if (cible == null) {
+				cible = "Ilay mandray ny antsonao";
+			}
+		%>
+			<p><%= cible %></p>
 			<video id="remoteVideo" autoplay playsinline></video>
 		</div>
 	</div>
 
-	<button id="callButton">Appeler</button>
-	<button id="hangupButton" disabled>Raccrocher</button>
+	<button id="callButton">Antsoina</button>
+	<button id="hangupButton" disabled>Tapahina</button>
 
 	<p id="status">Statut : en attente</p>
-
-	<% 
-		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
-		String nomUtilisateur = (user != null) ? user.getUsername() : "inconnu";
-	%>
 
 	<script>
 		const params = new URLSearchParams(window.location.search);
@@ -47,6 +54,7 @@
 	</script>
 	
 	<script src="Appel.js"></script>
+	<a href="dossier?folder=INBOX.Sent">Miverina</a>
 
 </body>
 </html>

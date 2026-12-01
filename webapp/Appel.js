@@ -2,30 +2,20 @@ let pc;
 let localStream;
 let ws;
 
-const MY_USER = "jonathan";
-const TARGET_USER = "mialy";
+const MY_USER = window.MY_USER;
+const TARGET_USER = window.TARGET_USER;
 let currentTarget = TARGET_USER;
-const WS_URL = "ws://" + window.location.host + "/Webmail/signal";
+const WS_URL = "ws://" + window.SERVER_IP + ":8080/Webmail/signal";
 
 function setStatus(msg) {
-	document.getElementById("status").innerText = "Statut : " + msg;
+	document.getElementById("status").innerText = "Toe-javatra : " + msg;
 }
 
 function connectWebSocket() {
 	ws = new WebSocket(WS_URL + "?user=" + MY_USER);
 
 	ws.onopen = () => {
-		setStatus("Connecte au serveur de signalisation");
-		console.log("WebSocket ouvert");
-	};
-
-	ws.onerror = (e) => {
-		setStatus("Erreur WebSocket : " + e.message);
-		console.error(e);
-	};
-
-	ws.onclose = () => {
-		setStatus("Deconnecte du serveur");
+		setStatus("Tafirahy am serveur (" + MY_USER + ")");
 	};
 
 	ws.onmessage = async (event) => {
@@ -33,11 +23,11 @@ function connectWebSocket() {
 		const firstPipe = data.indexOf("|");
 		if (firstPipe === -1) return;
 		const sender = data.substring(0, firstPipe);
-		
-		if (sender === "error") {
-			log("Erreur serveur : " + data);
-		}
 
+		if (sender === "error") {
+			setStatus("Erreur : Tsy connecte ilay olona.");
+			return;
+		}
 
 		const rest = data.substring(firstPipe + 1);
 		const secondPipe = rest.indexOf("|");
@@ -45,20 +35,20 @@ function connectWebSocket() {
 		const type = rest.substring(0, secondPipe);
 		const payload = JSON.parse(rest.substring(secondPipe + 1));
 
-		console.log("De :", sender, "| Type :", type);
-
 		if (type === "offer") {
 			currentTarget = sender;
-			setStatus("Antso miditra de " + sender + "...");
+			setStatus("Appel entrant de " + sender + "...");
+			
 			await pc.setRemoteDescription(new RTCSessionDescription(payload));
 			const answer = await pc.createAnswer();
+			
 			await pc.setLocalDescription(answer);
 			ws.send(currentTarget + "|answer|" + JSON.stringify(answer));
-			setStatus("Antso voaray");
+			setStatus("Appel accepté");
 		}
 		else if (type === "answer") {
 			await pc.setRemoteDescription(new RTCSessionDescription(payload));
-			setStatus("Eo am-piantsohana");
+			setStatus("Eo am-piantsoana...");
 		}
 		else if (type === "ice") {
 			try {
@@ -75,35 +65,27 @@ function connectWebSocket() {
 
 function initPeerConnection() {
 	pc = new RTCPeerConnection({
-		iceServers: [
-			{ urls: "stun:stun.l.google.com:19302" }
-		]
+		iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 	});
 
 	pc.onicecandidate = (event) => {
 		if (event.candidate) {
-			// On envoie nos candidats à notre interlocuteur actuel
 			ws.send(currentTarget + "|ice|" + JSON.stringify(event.candidate));
 		}
 	};
 
 	pc.ontrack = (event) => {
-		console.log("Flux distant recu");
 		document.getElementById("remoteVideo").srcObject = event.streams[0];
 	};
 
 	pc.onconnectionstatechange = () => {
-		console.log("Toe-pifandraisana :", pc.connectionState);
-		setStatus("Connexion : " + pc.connectionState);
+		setStatus("Fifandraisana : " + pc.connectionState);
 	};
 }
 
 async function startCall() {
 	try {
-		localStream = await navigator.mediaDevices.getUserMedia({
-			video: true,
-			audio: true
-		});
+		localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
 		document.getElementById("localVideo").srcObject = localStream;
 
 		localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
@@ -116,17 +98,12 @@ async function startCall() {
 		document.getElementById("hangupButton").disabled = false;
 		setStatus("Eo am-piantsoana...");
 	} catch (err) {
-		setStatus("Erreur : " + err.message);
-		console.error(err);
+		setStatus("Erreur camera : " + err.message);
 	}
 }
 
 function hangup() {
-	try {
-		ws.send(currentTarget + "|hangup|{}");
-	}
-	catch (e) {}
-
+	try { ws.send(currentTarget + "|hangup|{}"); } catch (e) {}
 	if (localStream) {
 		localStream.getTracks().forEach(track => track.stop());
 		localStream = null;
