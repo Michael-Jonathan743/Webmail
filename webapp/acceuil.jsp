@@ -19,7 +19,7 @@
 			<a href="sendMail.jsp" class="inboxlink">Vaovao</a><br>
 			<a href="dossier?folder=INBOX" class="inboxlink">Tonga</a><br>
 			<a href="dossier?folder=INBOX.Sent" class="inboxlink">Lasa</a><br>
-			<a href="dossier?folder=INBOX.Drafts" class="inboxlink">Vakoraoka</a><br>
+			<a href="dossier?folder=INBOX.Favorites" class="inboxlink">Ze Tiako</a><br>
 			<a href="dossier?folder=INBOX.Trash" class="inboxlink">Fako</a><br>
 			<a href="dossier?folder=Junk" class="inboxlink">Tsy ilaina</a><br>
 			<a href="dossier?folder=INBOX.Archive" class="inboxlink">Tahiry</a><br>		
@@ -48,12 +48,20 @@
 					messages = new Message[0];
 				}
 			%>
-			<h2><%=folder%></h2>					<!-- novaiko -->
 			<form id="formMail" method="post" action="afficher.jsp">			<!-- novaiko -->
 					<input type="hidden" name="id" id= "idMail">
 					<input type="hidden" name="folder" id="folderMail">
 					<input type="hidden" name="nom" id="nomMail">
 			</form>
+			<div>
+				<h2><%=folder%></h2>
+				<a href="chat.jsp?pseudo=<%= URLEncoder.encode(myUsername, "UTF-8") %>">
+					<img alt="Chat" src="images/chat.png" width="75px">
+				</a>
+				
+			</div>
+								<!-- novaiko -->
+			
 			<table class="inboxtable" border="1">
 				<tr>
 					<th class="topline">Mpandefa</th>
@@ -113,7 +121,7 @@
 								<input type="hidden" name="id" value= "<%=uid%>">
 								<input type="hidden" name="folder" value="<%= folder %>">
 								<button type="submit" id="action_button">
-									<img class="icon" alt="Icone archive" src="images/spam.png">
+									<img class="icon" alt="Icone spam" src="images/email.png">
 								</button>           	
 							</form>
 							
