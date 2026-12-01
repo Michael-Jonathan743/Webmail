@@ -1,10 +1,9 @@
 import java.io.IOException;
-import java.sql.SQLException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
-import com.Login.model.Utilisateur;
+import classe.Utilisateur;
 
 @WebServlet("/login")
 public class Login extends HttpServlet
@@ -22,7 +21,8 @@ public class Login extends HttpServlet
             if (um.verifierIdentifiants(mail, password))
             {
                 HttpSession session = req.getSession();
-                session.setAttribute("utilisateur", mail);
+                Utilisateur user = new Utilisateur(mail, password);
+                session.setAttribute("utilisateur", user);
                 resp.sendRedirect(req.getContextPath() + "/dossier?folder=INBOX");
             } 
             else
