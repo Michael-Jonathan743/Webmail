@@ -3,6 +3,7 @@
 <%@ page import="jakarta.mail.*" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="java.util.Properties" %>
+<%@ page import="classe.Dove" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,23 +14,12 @@
 	<% 
 		long idMessage= Long.parseLong(request.getParameter("id"));
 		String nom_folder= request.getParameter("folder");
-		
-		Properties props = new Properties();
-	    props.put("mail.store.protocol", "imap");
-	    props.put("mail.imap.host", "localhost");
-	    props.put("mail.imap.port", "143");
-	    props.put("mail.imap.ssl.enable", "false");
 	    
-	    Session sessionMail = Session.getInstance(props);
-	    Store store = sessionMail.getStore("imap");
-	    store.connect("localhost", 143, "mialy", "popolila");
+	    Store store = Dove.recuperation_tous("mialy", "popolila");
 	    
-	    Folder folder = store.getFolder(nom_folder);
-	    folder.open(Folder.READ_ONLY);
-	    
-	    UIDFolder uidFolder = (UIDFolder) folder;
-	    
-	    Message msg = uidFolder.getMessageByUID(idMessage);
+		Folder dossier=Dove.recuperation_dossier(nom_folder, store);
+		UIDFolder uidFolder = (UIDFolder) dossier;
+		Message msg= uidFolder.getMessageByUID(idMessage);
 	%>
 	<h1>Mail</h1>
 
