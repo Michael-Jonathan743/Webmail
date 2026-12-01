@@ -13,14 +13,7 @@
 
 <body>
 	<main class="mainbox">
-		<%
-			String erreur = (String) request.getAttribute("erreur");
-			if (erreur != null) {
-		%>
-			<h2 style="color: red; text-align: center;"><%= erreur %></h2>
-		<%
-			}
-		%>
+
 		<div class="sidebar">
 			<h2 class="hwebmail">Webmail</h2>
 			<a href="sendMail.jsp" class="inboxlink">Vaovao</a><br>
@@ -29,7 +22,7 @@
 			<a href="dossier?folder=INBOX.Drafts" class="inboxlink">Vakoraoka</a><br>
 			<a href="dossier?folder=INBOX.Trash" class="inboxlink">Fako</a><br>
 			<a href="dossier?folder=Junk" class="inboxlink">Tsy ilaina</a><br>
-			<a href="dossier?folder=Archive" class="inboxlink">Tahiry</a><br>
+			<a href="dossier?folder=INBOX.Archive" class="inboxlink">Tahiry</a><br>		
 			<div class="vide"></div>
 		</div>
 		<div class="content">
@@ -55,14 +48,19 @@
 					messages = new Message[0];
 				}
 			%>
+			<h2><%=folder%></h2>					<!-- novaiko -->
+			<form id="formMail" method="post" action="afficher.jsp">			<!-- novaiko -->
+					<input type="hidden" name="id" id= "idMail">
+					<input type="hidden" name="folder" id="folderMail">
+					<input type="hidden" name="nom" id="nomMail">
+			</form>
 			<table class="inboxtable" border="1">
 				<tr>
 					<th class="topline">Mpandefa</th>
 					<th class="topline">Voton-dresaka</th>
 					<th class="topline">Daty</th>
 					<th class="topline">Azo atao</th>
-				</tr>
-	
+				</tr>				
 				<%
 					for (Message msg : messages) {
 						long uid = uidFolder.getUID(msg);	//nampiako
@@ -77,34 +75,70 @@
 						
 						request.setAttribute("cible", fromUser);
 				%>
-	
+
 				<tr>
-					<td><%= msg.getFrom()[0] %></td>
-					<td><%= msg.getSubject().toString() %></td>
-					<td><%= msg.getSentDate().toString() %></td>
+					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')"><%= msg.getFrom()[0] %></td>
+					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')"><%= msg.getSubject().toString() %></td>
+					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')"><%= msg.getSentDate().toString() %></td>
 					<td>
-						<form method="post" action="afficher.jsp">
-							<input type="hidden" name="id" value= "<%=uid%>">
-							<input type="hidden" name="folder" value="<%= folder %>">
-							<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">
-							<button type="submit">Sokafana</button>           	
-						</form>
-						<form method="post" action="supprimer">
-							<input type="hidden" name="id" value= "<%=uid%>">
-							<input type="hidden" name="folder" value="<%= folder %>">
-							<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">
-							<button type="submit">Fafana</button>           	
-						</form>
-						<a href="Appel.jsp?to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">Anstoina</a>
+						<div>
+							<div class="open_button" id="action_button">
+								<form method="post" action="supprimer">
+									<input type="hidden" name="id" value= "<%=uid%>">
+									<input type="hidden" name="folder" value="<%= folder %>">
+									<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">
+									<button type="submit">
+										<img class="icon" alt="Icone suppr" src="images/bin.png">
+									</button>           	
+								</form>
+							</div>
+							<form method="post" action="archiver">
+								<input type="hidden" name="id" value= "<%=uid%>">
+								<input type="hidden" name="folder" value="<%= folder %>">
+								<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">
+								<button type="submit">
+									<img class="icon" alt="Icone archive" src="images/folder.png">
+								</button>           	
+							</form>
+	
+							<form method="post" action="favorite">
+								<input type="hidden" name="id" value= "<%=uid%>">
+								<input type="hidden" name="folder" value="<%= folder %>">
+								<input type="hidden" name="nom" value="<%=msg.getFrom()[0]%>">
+								<button type="submit">
+									<img class="icon" alt="Icone favorite" src="images/star.png">
+								</button>           	
+							</form>
+							<form method="post" action="spam">
+								<input type="hidden" name="id" value= "<%=uid%>">
+								<input type="hidden" name="folder" value="<%= folder %>">
+								<button type="submit" id="action_button">
+									<img class="icon" alt="Icone archive" src="images/spam.png">
+								</button>           	
+							</form>
+							
+							<a href="Appel.jsp?to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">
+								<img src="phone.jpeg" alt="phone" width="30">
+							</a>
+						</div>
 					</td>
 				</tr>
-	
+
 				<%
 					}
 				%>
 			</table>
-			<h2>Tahiry : <%=folder%></h2>
+			
 		</div>
 	</main>
+	<script>			<!-- novaiko -->
+		function ouvrir(id,folder,exp)
+		{
+			document.getElementById("idMail").value=id;
+			document.getElementById("folderMail").value=folder;
+			document.getElementById("nomMail").value=exp;
+			document.getElementById("formMail").submit();
+		}
+	</script>
 </body>
 </html>
