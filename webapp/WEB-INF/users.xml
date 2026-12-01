@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<utilisateurs>
+	<utilisateur>
+		<email>jonathan@joestar.mg</email>
+		<password>foufoune doree</password>
+	</utilisateur>
+	<utilisateur>
+		<email>mialy@mialy.mg</email>
+		<password>popolila</password>
+	</utilisateur>
+	<utilisateur>
+		<email>brady@brady.mg</email>
+		<password>rhbl8250</password>
+	</utilisateur>
+</utilisateurs>
