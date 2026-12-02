@@ -1,5 +1,3 @@
-
-
 import jakarta.mail.Flags;
 import jakarta.mail.Folder;
 import jakarta.mail.Message;
@@ -12,6 +10,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+
+import classe.Dove;
 
 @WebServlet("/archiver")
 public class Archiver extends HttpServlet {
@@ -28,7 +28,7 @@ public class Archiver extends HttpServlet {
 		String mon_dossier=request.getParameter("folder");
 		try
 		{
-			Store store = Dove.recuperation_tous("mialy", "popolila");
+			Store store = Dove.recuperation_tous("jonathan", "foufoune doree");
 			Folder dossier=store.getFolder(mon_dossier);
 			dossier.open(Folder.READ_WRITE);
 			UIDFolder uidFolder = (UIDFolder) dossier;

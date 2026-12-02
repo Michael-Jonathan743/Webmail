@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+import classe.Dove;
 
 @WebServlet("/supprimer")
 public class Supprimer extends HttpServlet {
@@ -23,7 +24,7 @@ public class Supprimer extends HttpServlet {
 		String mon_dossier=request.getParameter("folder");
 		try
 		{
-			Store store = Dove.recuperation_tous("mialy", "popolila");
+			Store store = Dove.recuperation_tous("jonathan", "foufoune doree");
 			Folder dossier=store.getFolder(mon_dossier);
 			dossier.open(Folder.READ_WRITE);
 			UIDFolder uidFolder = (UIDFolder) dossier;
