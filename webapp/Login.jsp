@@ -1,105 +1,135 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Login</title>
-<style>
-	* {
-		box-sizing: border-box;
-	}
+	<meta charset="UTF-8">
+	<title>Login</title>
+	<style>
+		:root {
+			--miel-clair: #FFF9E6;
+			--miel-fonce: #F4D03F;
+			--ambre: #E6A817;
+			--marron-doux: #6B4226;
+			--marron-texte: #3E2723;
+			--blanc-casse: #FFFDF5;
+			--ombre: rgba(107, 66, 38, 0.15);
+		}
 
-	body {
-		background-color: #000;
-		color: #fff;
-		margin: 0;
-		min-height: 100vh;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		font-family: Arial, sans-serif;
-	}
+		body {
+			background-color: var(--miel-clair);
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			color: var(--marron-texte);
+			margin: 0;
+			padding: 20px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+		}
 
-	h2 {
-		color: #00ff99;
-		margin-bottom: 1.5em;
-	}
+		/* --- La carte de login --- */
+		.login-card {
+			background-color: var(--blanc-casse);
+			padding: 40px;
+			border-radius: 16px;
+			box-shadow: 0 10px 30px var(--ombre);
+			width: 100%;
+			max-width: 400px;
+			border-top: 8px solid var(--ambre);
+			text-align: center;
+		}
 
-	form {
-		border: 3px solid rgba(255, 255, 255, 0.7);
-			: 10px;
-		padding: 25px 35px;
-		display: flex;
-		flex-direction: column;
-		gap: 0.8em;
-		width: 320px;
-	}
+		h2 {
+			color: var(--marron-doux);
+			font-size: 2em;
+			margin-top: 0;
+			margin-bottom: 30px;
+			letter-spacing: 1px;
+		}
 
-	label {
-		text-align: left;
-		font-size: 0.9em;
-		color: #aaa;
-	}
+		/* --- Message d'erreur --- */
+		.error-box {
+			background-color: #ffe6e6;
+			color: #d8000c;
+			padding: 12px;
+			border-radius: 8px;
+			border-left: 5px solid #d8000c;
+			margin-bottom: 20px;
+			font-weight: bold;
+			font-size: 0.9em;
+		}
 
-	input[type="text"],
-	input[type="password"] {
-		padding: 0.5em;
-		border-radius: 8px;
-		border: 1px solid #444;
-		background: #1c1f2b;
-		color: #fff;
-		width: 100%;
-	}
+		/* --- Formulaire --- */
+		form {
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+		}
 
-	input[type="submit"] {
-		margin-top: 0.8em;
-		padding: 0.6em;
-		border: 3px solid rgba(255, 255, 255, 0.7);
-		border-radius: 10px;
-		background-color: rgba(0, 0, 0, 0.7);
-		color: #fff;
-		font-weight: bold;
-		cursor: pointer;
-		transition: all 0.2s;
-	}
+		input[type="text"],
+		input[type="password"] {
+			padding: 14px 15px;
+			border: 2px solid #e0d0b8;
+			border-radius: 8px;
+			background-color: var(--miel-clair);
+			color: var(--marron-texte);
+			font-size: 1em;
+			outline: none;
+			transition: all 0.3s ease;
+		}
 
-	input[type=\"submit\"]:hover {
-		border-color: chartreuse;
-		color: chartreuse;
-	}
+		input[type="text"]:focus,
+		input[type="password"]:focus {
+			border-color: var(--ambre);
+			background-color: #fff;
+			box-shadow: 0 0 0 4px rgba(230, 168, 23, 0.2);
+		}
 
-	.erreur {
-		color: #ff5555;
-		margin-bottom: 1em;
-		font-weight: bold;
-	}
-        </style>
+		/* --- Bouton de connexion --- */
+		input[type="submit"] {
+			margin-top: 10px;
+			padding: 14px;
+			border: none;
+			border-radius: 8px;
+			background-color: var(--ambre);
+			color: white;
+			font-size: 1.1em;
+			font-weight: bold;
+			cursor: pointer;
+			transition: background-color 0.3s ease, transform 0.1s ease;
+			box-shadow: 0 4px 10px rgba(230, 168, 23, 0.3);
+		}
+
+		input[type="submit"]:hover {
+			background-color: var(--miel-fonce);
+			transform: translateY(-2px);
+			box-shadow: 0 6px 15px rgba(230, 168, 23, 0.4);
+		}
+	</style>
 </head>
-<body class="corps">
+<body>
 
-	<div class="cadre">
-		<div class="formulaire">
-			<h2>Login</h2>
+	<div class="login-card">
+		<h2>Fidirana</h2>
+	
+		<% 
+			String erreur = (String) request.getAttribute("erreur");
+			if (erreur != null) { 
+		%>
+			<div class="error-box">
+				<%= erreur %>
+			</div>
+		<% 
+			} 
+		%>
 		
-		    <%
-		    	String erreur = (String) request.getAttribute("erreur");
-		    	if (erreur != null)
-		    	{
-		    %>
-		        <p style="color:red;"><%= erreur %></p>
-		    <% } %>
-		    
-			<form method="post" action="login">
-		        <input type="text" id="mail" name="mail" placeholder="Mail" required>
-		      
-		        <input type="password" id="password" name="password" placeholder="Password" required>
-		
-		        <input type="submit" value="Log in">
-		    </form>
-	    </div>
-    </div>
+		<form method="post" action="login">
+			<input type="text" id="mail" name="mail" placeholder="Adresse e-mail" required>
+			<input type="password" id="password" name="password" placeholder="Hafatra miafina" required>
+			<input type="submit" value="Miditra">
+		</form>
+	</div>
+
 </body>
 </html>
