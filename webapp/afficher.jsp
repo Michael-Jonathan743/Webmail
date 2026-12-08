@@ -7,8 +7,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Mail</title>
+	<meta charset="UTF-8">
+	<title>Mail</title>
+	<link rel="stylesheet" href="afficher.css">
 </head>
 <body>
 	<% 
@@ -16,67 +17,64 @@
 		String nom_folder= request.getParameter("folder");
 		
 		Properties props = new Properties();
-	    props.put("mail.store.protocol", "imap");
-	    props.put("mail.imap.host", "mail.joestar.mg");
-	    props.put("mail.imap.port", "143");
-	    props.put("mail.imap.ssl.enable", "false");
-	    
-	    Session sessionMail = Session.getInstance(props);
-	    Store store = sessionMail.getStore("imap");
-	    store.connect("localhost", 143,  "jonathan", "foufoune doree");
-	    
-	    Folder folder = store.getFolder(nom_folder);
-	    folder.open(Folder.READ_ONLY);
-	    
-	    UIDFolder uidFolder = (UIDFolder) folder;
-	    
-	    Message msg = uidFolder.getMessageByUID(idMessage);
+		props.put("mail.store.protocol", "imap");
+		props.put("mail.imap.host", "mail.joestar.mg");
+		props.put("mail.imap.port", "143");
+		props.put("mail.imap.ssl.enable", "false");
+		
+		Session sessionMail = Session.getInstance(props);
+		Store store = sessionMail.getStore("imap");
+		store.connect("localhost", 143,  "jonathan", "foufoune doree");
+		
+		Folder folder = store.getFolder(nom_folder);
+		folder.open(Folder.READ_ONLY);
+		
+		UIDFolder uidFolder = (UIDFolder) folder;
+		
+		Message msg = uidFolder.getMessageByUID(idMessage);
 	%>
-	<h1>Mail</h1>
 
-    <p><strong>Expéditeur :</strong> <%= msg.getFrom()[0] %></p>
+	<div class="mail-card">
+		<div class="mail-header">
+			<h1>Mail</h1>
+			<div class="mail-meta">
+				<p><strong>Mpandefa :</strong> <%= msg.getFrom()[0] %></p>
+				<p><strong>Voton-dresaka :</strong> <%= msg.getSubject() %></p>
+				<p><strong>Daty :</strong> <%= msg.getSentDate() %></p>
+			</div>
+		</div>
 
-    <p><strong>Sujet :</strong> <%= msg.getSubject() %></p>
+		<div class="mail-content">
+			<%
+			Object contenu = msg.getContent();
 
-    <p><strong>Date :</strong> <%= msg.getSentDate() %></p>
+			if (contenu instanceof String) 
+			{
+			%>
+				<p><%= contenu %></p>
+			<%
+			}
+			else if (contenu instanceof java.io.InputStream) 
+			{
+				java.io.InputStream flux = (java.io.InputStream) contenu;
+				byte[] donnees = flux.readAllBytes();
+				String texte = new String(donnees, java.nio.charset.StandardCharsets.US_ASCII);
+			%>
+				<pre><%= texte %></pre>
+			<%
+				flux.close();
+			}
+			else 
+			{
+			%>
+				<p>Format de contenu non pris en charge !!</p>
+			<%
+			}
+			%>
+		</div>
 
-    <hr>
-
-    <h3>Contenu:</h3>
-    <br>
-    <%
-    Object contenu = msg.getContent();
-
-    if (contenu instanceof String) 
-    {
-    %>
-        <p><%= contenu %></p>
-    <%
-    }
-    else if (contenu instanceof java.io.InputStream) 
-    {
-
-        java.io.InputStream flux = (java.io.InputStream) contenu;
-
-        byte[] donnees = flux.readAllBytes();
-
-        String texte = new String(donnees, java.nio.charset.StandardCharsets.US_ASCII);
-    %>
-
-        <pre><%= texte %></pre>
-
-    <%
-        flux.close();
-    }
-    else 
-    {
-    %>
-
-        <p>Format de contenu non pris en charge !! %></p>
-
-    <%
-    }
-    %>
+		<a href="dossier?folder=<%= nom_folder %>" class="return-link">← Miverina</a>
+	</div>
 
 </body>
-</html>												
+</html>
