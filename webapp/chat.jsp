@@ -16,6 +16,9 @@
 		<div class="chat-container">
 		
 		    <div class="sidebar">
+		    	<a id="appelLink" href="acceuil.jsp?folder=INBOX">
+					<img src="images/back.png" alt="phone" width="30">
+				</a>
 		
 		        <div class="sidebar-header">
 		        	<img alt="Webmiel" src="images/bee.png">
@@ -37,7 +40,7 @@
 		        <div class="chat-header">
 		            <h3 id="titreDiscussion">Resa-Be</h3>
 		            <a id="appelLink" href="Appel.jsp">
-						<img src="images/phone.jpeg" alt="phone" width="30">
+						<img src="images/phone.jpeg" alt="phone" width="50">
 					</a>
 		        </div>
 		
