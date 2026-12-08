@@ -1,4 +1,9 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
+<%@ page import="jakarta.mail.*" %>
+<%@ page import="java.net.URLEncoder" %>
+<%@ page import="classe.Utilisateur" %>
 <html lang="fr">
 	<head>
 	    <meta charset="UTF-8">
@@ -6,20 +11,20 @@
 	    <link rel="stylesheet" href="Style.css">
 	</head>
 	
-	<body>
+	<body class="chat-page">
 
 		<div class="chat-container">
 		
 		    <div class="sidebar">
 		
 		        <div class="sidebar-header">
+		        	<img alt="Webmiel" src="images/bee.png">
 		            <h2> Chat</h2>
 		        </div>
 		
 		        <div class="discussion active"
 		             onclick="ouvrirDiscussion(this, 'Resa-Be', 'group', '')">
 		            <h4> Resa-Be</h4>
-		            <p>Discussion de groupe</p>
 		        </div>
 		
 		        <div id="contacts-en-ligne">
@@ -31,6 +36,9 @@
 		
 		        <div class="chat-header">
 		            <h3 id="titreDiscussion">Resa-Be</h3>
+		            <a id="appelLink" href="Appel.jsp">
+						<img src="images/phone.jpeg" alt="phone" width="30">
+					</a>
 		        </div>
 		
 		        <div class="messages" id="messages">
@@ -39,7 +47,7 @@
 		
 		        <div class="chat-input">
 		            <input type="text" id="message" placeholder="Sorato ny hafatrao...">
-		            <button onclick="envoyer()">Alefa</button>
+		            <button onclick="envoyer()">></button>
 		        </div>
 		
 		    </div>
@@ -107,6 +115,9 @@
 		
 		        document.getElementById("messages").innerHTML =
 		            "<p class='welcome'>Resaka miaraka amin'i " + nom + "</p>";
+		            
+		        document.getElementById("appelLink").href =
+		        	"Appel.jsp?to=" + encodeURIComponent(dest);
 		            
 		        connecterWebSocket();
 		    }    
