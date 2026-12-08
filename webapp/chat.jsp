@@ -17,7 +17,7 @@
 		
 		    <div class="sidebar">
 		    	<a id="appelLink" href="dossier?folder=INBOX">
-					<img src="images/back.png" alt="phone" width="30">
+					<img src="images/back.png" alt="back" width="30">
 				</a>
 		
 		        <div class="sidebar-header">
