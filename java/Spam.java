@@ -5,7 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
-import classe.Dove;
+import classe.*;
 
 @WebServlet("/spam")
 public class Spam extends HttpServlet
@@ -19,9 +19,12 @@ public class Spam extends HttpServlet
 		String nomSource = request.getParameter("folder");
 		boolean dejaSpam = "Junk".equals(nomSource);
 		String nomDest = dejaSpam ? "INBOX" : "Junk";
+		
+		HttpSession session = request.getSession();
+		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 
 		// le même compte que dans Dossier
-		try (Store store = Dove.recuperation_tous("brady", "rhbl8250"))
+		try (Store store = Dove.recuperation_tous(user.getUsername(), user.getPassword()))
 		{
 			Folder source = store.getFolder(nomSource);
 			source.open(Folder.READ_WRITE);

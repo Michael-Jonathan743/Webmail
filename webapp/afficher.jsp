@@ -3,6 +3,7 @@
 <%@ page import="jakarta.mail.*" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="java.util.Properties" %>
+<%@ page import="classe.Utilisateur" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -16,13 +17,13 @@
 		
 		Properties props = new Properties();
 	    props.put("mail.store.protocol", "imap");
-	    props.put("mail.imap.host", "localhost");
+	    props.put("mail.imap.host", "mail.joestar.mg");
 	    props.put("mail.imap.port", "143");
 	    props.put("mail.imap.ssl.enable", "false");
 	    
 	    Session sessionMail = Session.getInstance(props);
 	    Store store = sessionMail.getStore("imap");
-	    store.connect("localhost", 143, "jonathan", "foufoune doree");
+	    store.connect("localhost", 143,  "jonathan", "foufoune doree");
 	    
 	    Folder folder = store.getFolder(nom_folder);
 	    folder.open(Folder.READ_ONLY);

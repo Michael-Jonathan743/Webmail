@@ -49,7 +49,27 @@ public class Dossier extends HttpServlet
 			Store store = session.getStore("imap");
 			store.connect(domaine, 143, username, password);
 			Folder folder = store.getFolder(dossier);
-			folder.open(Folder.READ_ONLY);
+			folder.open(Folder.READ_WRITE);
+
+			if ("INBOX".equals(dossier))
+			{
+				Folder junk = store.getFolder("Junk");
+				if (!junk.exists()) junk.create(Folder.HOLDS_MESSAGES);
+
+				for (Message m : folder.getMessages())
+				{
+					String sujet = m.getSubject() == null ? "" : m.getSubject().toLowerCase();
+					boolean suspect = sujet.contains("gratuit") || sujet.contains("vous avez gagné");
+
+					if (suspect && !m.getFlags().contains("NonSpam"))
+					{
+						folder.copyMessages(new Message[] { m }, junk);
+						m.setFlag(Flags.Flag.DELETED, true);
+					}
+				}
+				folder.expunge();
+			}
+
 			Message[] messages = folder.getMessages();
 			request.setAttribute("messages", messages);
 			request.setAttribute("mailFolder", folder);

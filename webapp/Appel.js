@@ -7,13 +7,12 @@ const TARGET_USER = window.TARGET_USER;
 let currentTarget = TARGET_USER;
 const WS_URL = "ws://" + window.SERVER_IP + ":8080/Webmail/signal";
 
-// Manova message d'etat
 function setStatus(msg) {
 	document.getElementById("status").innerText = "Toe-javatra : " + msg;
 }
 
 function connectWebSocket() {
-	// manomboka ny Handshake fam serveur java misy SignalEndpoint
+	// manomboka ny Handshake am serveur java misy SignalEndpoint
 	ws = new WebSocket(WS_URL + "?user=" + MY_USER);
 
 	// Rehefa misy pipe etablie de ito no hijerena hoe tena connecte amle server tokoa ve
@@ -26,7 +25,6 @@ function connectWebSocket() {
 	ws.onmessage = async (event) => {
 		const data = event.data;
 		
-		// maka anle mpandefa
 		const firstPipe = data.indexOf("|");
 		if (firstPipe === -1) return;
 		const sender = data.substring(0, firstPipe);
@@ -36,8 +34,6 @@ function connectWebSocket() {
 			return;
 		}
 
-		// de alaina ndray ilay type: le zavatra tianle nandefa message atao
-		// ohatra hoe "offer" no alefany raha te anao appel
 		const rest = data.substring(firstPipe + 1);
 		const secondPipe = rest.indexOf("|");
 		if (secondPipe === -1) return;
@@ -55,7 +51,7 @@ function connectWebSocket() {
 			await pc.setRemoteDescription(new RTCSessionDescription(payload));
 			const answer = await pc.createAnswer(); // mi-creer SDP vaovao hamaliana anle SDP anle mpandefa
 			
-			// soloina an'imy ndray ny SDP actuel de avy eo a=retour a l'envoyeur
+			// soloina an'iny ndray ny SDP actuel de avy eo retour a l'envoyeur
 			await pc.setLocalDescription(answer);
 			ws.send(currentTarget + "|answer|" + JSON.stringify(answer));
 			setStatus("Antso voaray");
@@ -83,7 +79,6 @@ function connectWebSocket() {
 function initPeerConnection() {
 	// hanao connection Peer to Peer (p2p)
 	pc = new RTCPeerConnection({
-		// manontany an google hoe aiza ny ip public (ip an router) misy anle serveur
 		iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 	});
 

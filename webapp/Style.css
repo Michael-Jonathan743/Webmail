@@ -34,11 +34,8 @@ th, td {
 
 th.topline {
 	width: 27%;
-	background-color: yellow;
 }
-th, td {
-	background-color: rgb(255,255,200);
-}
+
 a.inboxlink {
 	width: 100%;
 	border: 1px solid black;
@@ -53,20 +50,8 @@ h2.hwebmail {
 	flex: 1;
 }
 
-td.action_column {
-	padding: 10px;
-}
-#action_button {
-	width: 100px;
-}
-.open_button {}
-/*.phone {
-	border: 2px solid rgb(200,120,120);
-	border-radius: 20px;
-	color: rgb(255,200,190);
-}*/
-
-* {
+/*mialy*/
+			* {
 	            box-sizing: border-box;
 	        }
 	
@@ -79,13 +64,7 @@ td.action_column {
 	            display: flex;
 	            height: 100vh;
 	        }
-	
-	        .sidebar {
-	            width: 300px;
-	            background: white;
-	            border-right: 1px solid #ddd;
-	        }
-	
+
 	        .sidebar-header {
 	            padding: 20px;
 	            border-bottom: 1px solid #eee;
@@ -199,68 +178,29 @@ td.action_column {
 			    background-color: white;
 			    align-self: flex-start;
 			}
-.icon
-{
-	width:30px;
-	height:30px;
-	object-fit:contain;
+			
+	.icon
+	{
+		width: 30px;
+    	height: 30px;
+    	object-fit: contain;
+	}	
+.folderHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    padding: 30px;
 }
 
-/* --- Style de la colonne Action --- */
-td.action_column, 
-td:last-child {
-	padding: 8px;
-	white-space: nowrap;
-	vertical-align: middle;
+.folderHeader h2 {
+    font-size: 50px;
+    font-family: "Trebuchet MS", sans-serif;
+    margin: 0;
 }
 
-/* --- Conteneur des actions --- */
-td:last-child > div {
-	display: flex;
-	align-items: center;
-	gap: 5px;
-	flex-wrap: wrap;
-}
-
-/* --- Boutons d'action --- */
-td:last-child form {
-	margin: 0;
-	display: inline-block;
-}
-
-td:last-child button {
-	background: none;
-	border: none;
-	padding: 5px;
-	cursor: pointer;
-	border-radius: 5px;
-	transition: background 0.2s;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-td:last-child button:hover {
-	background-color: rgba(230, 168, 23, 0.2);
-}
-
-/* --- Icônes --- */
-.icon {
-	width: 20px !important;
-	height: 20px !important;
-	object-fit: contain;
-	display: block;
-}
-
-/* --- Lien téléphone --- */
-td:last-child a img {
-	width: 20px !important;
-	height: 20px !important;
-	object-fit: contain;
-	border-radius: 50%;
-	transition: transform 0.2s;
-}
-
-td:last-child a:hover img {
-	transform: scale(1.2);
+.chaticon {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
 }

@@ -26,7 +26,7 @@ public class SendMailServlet extends HttpServlet
 		String message = req.getParameter("message");
 		
 		Properties props = new Properties();
-		props.put("mail.smtp.host", "mail." + user.getDomain()); // Utilise le serveur de l'utilisateur
+		props.put("mail.smtp.host", "mail." + user.getDomain());
 		props.put("mail.smtp.port", "25");
 		props.put("mail.smtp.auth", "false");
 		
@@ -36,7 +36,6 @@ public class SendMailServlet extends HttpServlet
 		{
 			MimeMessage mail = new MimeMessage(session);
 			
-			// L'expéditeur est l'utilisateur connecté
 			mail.setFrom(new InternetAddress(user.getMail()));
 			mail.setRecipient(Message.RecipientType.TO, new InternetAddress(to));
 			
@@ -44,7 +43,7 @@ public class SendMailServlet extends HttpServlet
 			mail.setText(message, "UTF-8");
 			
 			Transport.send(mail);
-			resp.sendRedirect(req.getContextPath() + "/dossier?folder=INBOX.Sent");
+			resp.sendRedirect(req.getContextPath() + "/dossier?folder=INBOX");
 		}
 		catch (MessagingException e)
 		{
