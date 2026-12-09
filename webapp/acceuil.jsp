@@ -139,7 +139,7 @@
 							</form>
 							
 							<a href="Appel.jsp?to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">
-								<img src="images/phone.jpeg" alt="phone" width="30">
+								<img src="images/phone.jpeg" alt="phone" class="icon">
 							</a>
 						</div>
 					</td>
