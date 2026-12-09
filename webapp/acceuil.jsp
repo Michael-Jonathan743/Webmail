@@ -11,7 +11,7 @@
 	<link rel="stylesheet" href="Style.css">
 </head>
 
-<body>
+<body class="accueil">
 	<main class="mainbox">
 
 		<div class="sidebar">
@@ -22,10 +22,9 @@
 			<a href="dossier?folder=INBOX.Favorites" class="inboxlink">Ze Tiako</a><br>
 			<a href="dossier?folder=INBOX.Trash" class="inboxlink">Fako</a><br>
 			<a href="dossier?folder=Junk" class="inboxlink">Tsy ilaina</a><br>
-			<a href="dossier?folder=INBOX.Archive" class="inboxlink">Tahiry</a><br>		
-			<div class="vide"></div>
-			
+			<a href="dossier?folder=INBOX.Archive" class="inboxlink">Tahiry</a><br>	
 			<a href="logout" class="inboxlink logout-link">Hivoaka</a>
+			<div class="vide"></div>
 		</div>
 		<div class="content">
 			<%
@@ -64,7 +63,7 @@
 			</div>
 								<!-- novaiko -->
 			
-			<table class="inboxtable" border="1">
+			<table class="inboxtable">
 				<tr>
 					<th class="topline">Mpandefa</th>
 					<th class="topline">Voton-dresaka</th>
@@ -87,11 +86,23 @@
 				%>
 
 				<tr>
-					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')"><%= msg.getFrom()[0] %></td>
-					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')"><%= msg.getSubject().toString() %></td>
-					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')"><%= msg.getSentDate().toString() %></td>
+					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')">
+						<div id="table-impair">
+							<%= msg.getFrom()[0] %>
+						</div>
+					</td>
+					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')">
+						<div id="table-pair">
+							<%= msg.getSubject().toString() %>
+						</div>
+					</td>
+					<td onclick="ouvrir(<%=uid%>, '<%=folder%>', '<%=fromUser%>')">
+						<div id="table-impair">
+							<%= msg.getSentDate().toString() %>
+						</div>
+					</td>
 					<td>
-						<div>
+						<div id="table-pair">
 							<div class="open_button" id="action_button">
 								<form method="post" action="supprimer">
 									<input type="hidden" name="id" value= "<%=uid%>">
@@ -150,33 +161,5 @@
 			document.getElementById("formMail").submit();
 		}
 	</script>
-	<script>
-		const myUser = "<%= myUsername %>";
-		
-		const ws = new WebSocket("ws://" + window.location.host + "/signal?user=" + myUser);
-		
-		ws.onmessage = (event) => {
-			const data = event.data;
-			const firstPipe = data.indexOf("|");
-			if (firstPipe === -1) return;
-			
-			const sender = data.substring(0, firstPipe);
-			const rest = data.substring(firstPipe + 1);
-			const secondPipe = rest.indexOf("|");
-			if (secondPipe === -1) return;
-			
-			const type = rest.substring(0, secondPipe);
-	
-			if (type === "offer") {
-				const accepter = confirm("📞 " + sender + " di miantso anao. Raisina ve ?");
-				
-				if (accepter) {
-					window.location.href = "Appel.jsp?to=" + sender + "&autoAnswer=true";
-				} else {
-					ws.send(sender + "|hangup|{}");
-				}
-			}
-		};
-</script>
 </body>
 </html>
