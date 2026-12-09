@@ -46,6 +46,7 @@
 
 		window.MY_USER = "<%= nomUtilisateur %>"; 
 		window.TARGET_USER = new URLSearchParams(window.location.search).get("to");
+		window.AUTO_ANSWER = params.get("autoAnswer") === "true";
 		
 		window.SERVER_IP = "10.80.51.207"
 	</script>

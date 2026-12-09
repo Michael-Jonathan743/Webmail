@@ -12,16 +12,16 @@ function setStatus(msg) {
 }
 
 function connectWebSocket() {
-	// manomboka ny Handshake am serveur java misy SignalEndpoint
 	ws = new WebSocket(WS_URL + "?user=" + MY_USER);
 
-	// Rehefa misy pipe etablie de ito no hijerena hoe tena connecte amle server tokoa ve
 	ws.onopen = () => {
 		setStatus("Tafirahy am serveur (" + MY_USER + ")");
+		
+		if (window.AUTO_ANSWER) {
+			startCall();
+		}
 	};
 
-	// le PC 2 mifampipasse message vers anle anle server
-	// principe anle izy misy entete sy ny tariny de decapsuler-na le izy
 	ws.onmessage = async (event) => {
 		const data = event.data;
 		
@@ -39,31 +39,24 @@ function connectWebSocket() {
 		if (secondPipe === -1) return;
 		const type = rest.substring(0, secondPipe);
 		
-		// de ato no hi-stockena ny SDP (Session Description Protocol) sy ni candidat ICE (Interactive Connection Establishment)
-		// ito no mi-decrire hoe ahona sy ahona avy ny fomba hifampiresahanle PC
 		const payload = JSON.parse(rest.substring(secondPipe + 1));
 
 		if (type === "offer") {
 			currentTarget = sender;
 			setStatus("Antso avy amin'i " + sender + "...");
 			
-			// alaina ny description anle nandefa signal hoe andao hifampiantso
 			await pc.setRemoteDescription(new RTCSessionDescription(payload));
-			const answer = await pc.createAnswer(); // mi-creer SDP vaovao hamaliana anle SDP anle mpandefa
+			const answer = await pc.createAnswer();
 			
-			// soloina an'iny ndray ny SDP actuel de avy eo retour a l'envoyeur
 			await pc.setLocalDescription(answer);
 			ws.send(currentTarget + "|answer|" + JSON.stringify(answer));
 			setStatus("Antso voaray");
 		}
 		else if (type === "answer") {
-			// tsy mahazo answer raha tsy avy nanao offre
-			// mifanao echange de SDP ny mpandefa sy ny mpandray
 			await pc.setRemoteDescription(new RTCSessionDescription(payload));
 			setStatus("Eo am-piantsoana...");
 		}
 		else if (type === "ice") {
-			// ICE: mitest amle reseau hoe aiza amreto no afaka anaovana pipe UDP p2p ka ze mamaly voalohany no candidat raisina
 			try {
 				await pc.addIceCandidate(new RTCIceCandidate(payload));
 			} catch (e) {
@@ -77,39 +70,32 @@ function connectWebSocket() {
 }
 
 function initPeerConnection() {
-	// hanao connection Peer to Peer (p2p)
 	pc = new RTCPeerConnection({
 		iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 	});
 
-	// rehefa misy candidat namaly hoe "aty afaka hanaovana pipe"
 	pc.onicecandidate = (event) => {
 		if (event.candidate) {
 			ws.send(currentTarget + "|ice|" + JSON.stringify(event.candidate));
 		}
 	};
 
-	// mi track anle flux video sy audio de aseho am balise ho an le apareil avy any ivelany
 	pc.ontrack = (event) => {
 		document.getElementById("remoteVideo").srcObject = event.streams[0];
 	};
 
-	// isaky ny miova ny etat ed connexion
 	pc.onconnectionstatechange = () => {
 		setStatus("Fifandraisana : " + pc.connectionState);
 	};
 }
 
-// miantso
 async function startCall() {
 	try {
-		// maka ny flux local
 		localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
 		document.getElementById("localVideo").srcObject = localStream;
 
 		localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
 
-		// manambotra offre hoe zah te hiantso an current target
 		const offer = await pc.createOffer();
 		await pc.setLocalDescription(offer);
 		ws.send(currentTarget + "|offer|" + JSON.stringify(offer));

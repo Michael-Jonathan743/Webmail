@@ -9,33 +9,6 @@
 	<meta charset="UTF-8">
 	<title>Webmail</title>
 	<link rel="stylesheet" href="Style.css">
-	<!--style>
-		.icon
-		{
-			width: 30px;
-	    	height: 30px;
-	    	object-fit: contain;
-		}	
-		.folderHeader {
-		    display: flex;
-		    align-items: center;
-		    justify-content: space-between;
-		    width: 90%;
-		    padding: 30px;
-		}
-		
-		.folderHeader h2 {
-		    font-size: 50px;
-		    font-family: "Trebuchet MS", sans-serif;
-		    margin: 0;
-		}
-		
-		.chaticon {
-		    width: 70px;
-		    height: 70px;
-		    object-fit: contain;
-		}
-	</style-->
 </head>
 
 <body>
@@ -175,5 +148,31 @@
 			document.getElementById("formMail").submit();
 		}
 	</script>
+	<script>
+	const myUser = "<%= myUsername %>";
+	
+	const ws = new WebSocket("ws://" + window.location.host + "/signal?user=" + myUser);
+	
+	ws.onmessage = (event) => {
+		const data = event.data;
+		const firstPipe = data.indexOf("|");
+		if (firstPipe === -1) return;
+		const sender = data.substring(0, firstPipe);
+		const rest = data.substring(firstPipe + 1);
+		const secondPipe = rest.indexOf("|");
+		if (secondPipe === -1) return;
+		const type = rest.substring(0, secondPipe);
+
+		if (type === "offer") {
+			const accepter = confirm("📞 " + sender + " di miantso anao. Raisina ve ?");
+			
+			if (accepter) {
+				window.location.href = "Appel.jsp?to=" + sender + "&autoAnswer=true";
+			} else {
+				ws.send(sender + "|hangup|{}");
+			}
+		}
+	};
+</script>
 </body>
 </html>
