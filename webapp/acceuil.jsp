@@ -24,6 +24,8 @@
 			<a href="dossier?folder=Junk" class="inboxlink">Tsy ilaina</a><br>
 			<a href="dossier?folder=INBOX.Archive" class="inboxlink">Tahiry</a><br>		
 			<div class="vide"></div>
+			
+			<a href="logout" class="inboxlink logout-link">Hivoaka</a>
 		</div>
 		<div class="content">
 			<%
@@ -149,30 +151,32 @@
 		}
 	</script>
 	<script>
-	const myUser = "<%= myUsername %>";
-	
-	const ws = new WebSocket("ws://" + window.location.host + "/signal?user=" + myUser);
-	
-	ws.onmessage = (event) => {
-		const data = event.data;
-		const firstPipe = data.indexOf("|");
-		if (firstPipe === -1) return;
-		const sender = data.substring(0, firstPipe);
-		const rest = data.substring(firstPipe + 1);
-		const secondPipe = rest.indexOf("|");
-		if (secondPipe === -1) return;
-		const type = rest.substring(0, secondPipe);
-
-		if (type === "offer") {
-			const accepter = confirm("📞 " + sender + " di miantso anao. Raisina ve ?");
+		const myUser = "<%= myUsername %>";
+		
+		const ws = new WebSocket("ws://" + window.location.host + "/signal?user=" + myUser);
+		
+		ws.onmessage = (event) => {
+			const data = event.data;
+			const firstPipe = data.indexOf("|");
+			if (firstPipe === -1) return;
 			
-			if (accepter) {
-				window.location.href = "Appel.jsp?to=" + sender + "&autoAnswer=true";
-			} else {
-				ws.send(sender + "|hangup|{}");
+			const sender = data.substring(0, firstPipe);
+			const rest = data.substring(firstPipe + 1);
+			const secondPipe = rest.indexOf("|");
+			if (secondPipe === -1) return;
+			
+			const type = rest.substring(0, secondPipe);
+	
+			if (type === "offer") {
+				const accepter = confirm("📞 " + sender + " di miantso anao. Raisina ve ?");
+				
+				if (accepter) {
+					window.location.href = "Appel.jsp?to=" + sender + "&autoAnswer=true";
+				} else {
+					ws.send(sender + "|hangup|{}");
+				}
 			}
-		}
-	};
+		};
 </script>
 </body>
 </html>

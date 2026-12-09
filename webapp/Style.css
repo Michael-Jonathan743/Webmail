@@ -458,3 +458,20 @@ h2.hwebmail {
     height: 70px;
     object-fit: contain;
 }
+
+.logout-link {
+	background-color: #ffe6e6;
+	color: #d8000c;
+	border: 1px solid #d8000c;
+	border-radius: 20px;
+	text-align: center;
+	padding: 10px;
+	margin-top: 10px;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+
+.logout-link:hover {
+	background-color: #d8000c;
+	color: white;
+}
