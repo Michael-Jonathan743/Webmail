@@ -14,11 +14,11 @@
 <body>
 	<% 
 		long idMessage= Long.parseLong(request.getParameter("id"));
-		String nom_folder= request.getParameter("folder").replace('_', '.');
+		String nom_folder= request.getParameter("folder");
 		
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 		String domain = "mail." + user.getDomain();
-		String username = user.getUsername();
+		String username = user.getMail();
 		String password = user.getPassword();
 		
 		Properties props = new Properties();

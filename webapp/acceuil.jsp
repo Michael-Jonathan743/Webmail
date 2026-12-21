@@ -18,11 +18,11 @@
 			<h2 class="hwebmail">Webmail</h2>
 			<a href="sendMail.jsp" class="inboxlink">Vaovao</a><br>
 			<a href="dossier?folder=INBOX" class="inboxlink">Tonga</a><br>
-			<a href="dossier?folder=INBOX_Sent" class="inboxlink">Lasa</a><br>
-			<a href="dossier?folder=INBOX_Favorites" class="inboxlink">Ze Tiako</a><br>
-			<a href="dossier?folder=INBOX_Trash" class="inboxlink">Fako</a><br>
+			<a href="dossier?folder=INBOX.Sent" class="inboxlink">Lasa</a><br>
+			<a href="dossier?folder=INBOX.Favorites" class="inboxlink">Ze Tiako</a><br>
+			<a href="dossier?folder=INBOX.Trash" class="inboxlink">Fako</a><br>
 			<a href="dossier?folder=Junk" class="inboxlink">Tsy ilaina</a><br>
-			<a href="dossier?folder=INBOX_Archive" class="inboxlink">Tahiry</a><br>	
+			<a href="dossier?folder=INBOX.Archive" class="inboxlink">Tahiry</a><br>	
 			<a href="logout" class="inboxlink logout-link">Hivoaka</a>
 			<div class="vide"></div>
 		</div>
