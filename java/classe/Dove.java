@@ -12,7 +12,7 @@ public class Dove
 			Properties props = new Properties();
 	
 			String domain = "mail." + user.getDomain();
-			String username = user.getUsername();
+			String username = user.getMail();
 			String password = user.getPassword();
 			
 	        props.put("mail.store.protocol", "imap");

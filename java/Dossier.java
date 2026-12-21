@@ -44,7 +44,7 @@ public class Dossier extends HttpServlet
 		props.put("mail.imap.ssl.enable", "false");
 		Session session = Session.getInstance(props);
 		
-		String username = user.getUsername();
+		String username = user.getMail();
 		String password=user.getPassword();
 		
 		try {

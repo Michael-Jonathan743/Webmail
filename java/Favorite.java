@@ -28,7 +28,7 @@ public class Favorite extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		long uid= Long.parseLong(request.getParameter("id"));
-		String mon_dossier=request.getParameter("folder").replace('_', '.');
+		String mon_dossier=request.getParameter("folder");
 		
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
