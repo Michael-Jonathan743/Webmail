@@ -1,3 +1,5 @@
+package servlet;
+
 import java.io.IOException;
 import java.net.URLEncoder;
 import jakarta.mail.*;

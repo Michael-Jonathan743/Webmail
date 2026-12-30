@@ -1,4 +1,5 @@
-import jakarta.mail.Flags;
+package servlet;
+
 import jakarta.mail.Folder;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
@@ -16,11 +17,11 @@ import java.io.IOException;
 import classe.Dove;
 import classe.Utilisateur;
 
-@WebServlet("/archiver")
-public class Archiver extends HttpServlet {
+@WebServlet("/favorite")
+public class Favorite extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-    public Archiver() 
+    public Favorite() 
     {
         super();
     }
@@ -33,6 +34,11 @@ public class Archiver extends HttpServlet {
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 		
+		if (user == null) {
+			response.sendRedirect(request.getContextPath() + "/Login.jsp");
+			return;
+		}
+		
 		try
 		{
 			Store store = Dove.recuperation_tous(user);
@@ -41,12 +47,13 @@ public class Archiver extends HttpServlet {
 			UIDFolder uidFolder = (UIDFolder) dossier;
 			Message msg= uidFolder.getMessageByUID(uid);
 			
-			Folder archive = store.getFolder("INBOX.Archive");
-			archive.open(Folder.READ_WRITE);
-			dossier.copyMessages(new Message[]{msg}, archive);
-			archive.close(true);
+			Folder favoris = store.getFolder("INBOX.Favorites");
+			favoris.open(Folder.READ_WRITE);
 			
-			msg.setFlag(Flags.Flag.DELETED, true);			
+			
+			
+			dossier.copyMessages(new Message[]{msg}, favoris);
+			favoris.close(true);			
 			
 			dossier.close(true);
             store.close();

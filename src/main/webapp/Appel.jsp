@@ -1,5 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="classe.Utilisateur" %>
 <!DOCTYPE html>
 <html>
@@ -14,22 +13,22 @@
 
 	<div class="videos">
 		<div class="video-container">
-			<% 
+			<%
 				Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 				String nomUtilisateur = (user != null) ? user.getUsername() : "tsy fantatra";
+				String motDePasseSip = "";
+				if (user != null) {
+					// ⚠️ Adapter ici selon la logique de récupération du mot de passe SIP
+					// Pour l'instant, on utilise le mot de passe en session (qui est en clair)
+					motDePasseSip = user.getPassword();
+				}
 			%>
 			<p>Izaho: <%= nomUtilisateur %></p>
 			<video id="localVideo" autoplay muted playsinline></video>
 		</div>
 
 		<div class="video-container">
-			<%
-				String cible = (String) request.getAttribute("cible");
-				if (cible == null) {
-					cible = "Ilay mandray ny antsonao";
-				}
-			%>
-			<p>Izy: <%= cible %></p>
+			<p>Izy: <span id="remoteName">...</span></p>
 			<video id="remoteVideo" autoplay playsinline></video>
 		</div>
 	</div>
@@ -41,17 +40,16 @@
 
 	<p id="status">Statut : Miandry...</p>
 
+	<script src="js/sip.min.js"></script>
 	<script>
-		const params = new URLSearchParams(window.location.search);
-
-		window.MY_USER = "<%= nomUtilisateur %>"; 
-		window.TARGET_USER = new URLSearchParams(window.location.search).get("to");
-		
-		window.SERVER_IP = "10.80.51.207"
+		window.MY_EXTENSION = "<%= nomUtilisateur %>";
+		window.MY_PASSWORD = "<%= motDePasseSip %>";
+		window.ASTERISK_WS = "wss://127.20.134.207:8089/ws";
+		window.TARGET_EXTENSION = new URLSearchParams(window.location.search).get("to") || "jonathan";
 	</script>
-	
+
 	<script src="Appel.js"></script>
-	
+
 	<br>
 	<a href="dossier?folder=INBOX" class="return-link">Miverina</a>
 

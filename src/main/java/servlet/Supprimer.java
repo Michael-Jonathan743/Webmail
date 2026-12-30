@@ -1,8 +1,6 @@
-import jakarta.mail.Folder;
-import jakarta.mail.Message;
-import jakarta.mail.MessagingException;
-import jakarta.mail.Store;
-import jakarta.mail.UIDFolder;
+package servlet;
+
+import jakarta.mail.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,11 +13,11 @@ import java.io.IOException;
 import classe.Dove;
 import classe.Utilisateur;
 
-@WebServlet("/favorite")
-public class Favorite extends HttpServlet {
+@WebServlet("/supprimer")
+public class Supprimer extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-    public Favorite() 
+    public Supprimer() 
     {
         super();
     }
@@ -27,8 +25,7 @@ public class Favorite extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		long uid= Long.parseLong(request.getParameter("id"));
-		String mon_dossier=request.getParameter("folder");
-		
+		String mon_dossier=request.getParameter("folder");		
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 		
@@ -45,13 +42,12 @@ public class Favorite extends HttpServlet {
 			UIDFolder uidFolder = (UIDFolder) dossier;
 			Message msg= uidFolder.getMessageByUID(uid);
 			
-			Folder favoris = store.getFolder("INBOX.Favorites");
-			favoris.open(Folder.READ_WRITE);
+			Folder trash = store.getFolder("INBOX.Trash");
+			trash.open(Folder.READ_WRITE);
+			dossier.copyMessages(new Message[]{msg}, trash);
+			trash.close(true);
 			
-			
-			
-			dossier.copyMessages(new Message[]{msg}, favoris);
-			favoris.close(true);			
+			msg.setFlag(Flags.Flag.DELETED, true);			
 			
 			dossier.close(true);
             store.close();
@@ -61,6 +57,7 @@ public class Favorite extends HttpServlet {
 		{
 			e.printStackTrace();
 		}
+	
 	}
 
 }

@@ -1,5 +1,11 @@
+package servlet;
 
-import jakarta.mail.*;
+import jakarta.mail.Flags;
+import jakarta.mail.Folder;
+import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
+import jakarta.mail.Store;
+import jakarta.mail.UIDFolder;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -12,11 +18,11 @@ import java.io.IOException;
 import classe.Dove;
 import classe.Utilisateur;
 
-@WebServlet("/supprimer")
-public class Supprimer extends HttpServlet {
+@WebServlet("/archiver")
+public class Archiver extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-    public Supprimer() 
+    public Archiver() 
     {
         super();
     }
@@ -24,14 +30,10 @@ public class Supprimer extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		long uid= Long.parseLong(request.getParameter("id"));
-		String mon_dossier=request.getParameter("folder");		
+		String mon_dossier=request.getParameter("folder");
+		
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
-		
-		if (user == null) {
-			response.sendRedirect(request.getContextPath() + "/Login.jsp");
-			return;
-		}
 		
 		try
 		{
@@ -41,10 +43,10 @@ public class Supprimer extends HttpServlet {
 			UIDFolder uidFolder = (UIDFolder) dossier;
 			Message msg= uidFolder.getMessageByUID(uid);
 			
-			Folder trash = store.getFolder("INBOX.Trash");
-			trash.open(Folder.READ_WRITE);
-			dossier.copyMessages(new Message[]{msg}, trash);
-			trash.close(true);
+			Folder archive = store.getFolder("INBOX.Archive");
+			archive.open(Folder.READ_WRITE);
+			dossier.copyMessages(new Message[]{msg}, archive);
+			archive.close(true);
 			
 			msg.setFlag(Flags.Flag.DELETED, true);			
 			
@@ -56,7 +58,6 @@ public class Supprimer extends HttpServlet {
 		{
 			e.printStackTrace();
 		}
-	
 	}
 
 }

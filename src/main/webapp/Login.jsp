@@ -112,23 +112,27 @@
 
 	<div class="login-card">
 		<h2>Fidirana</h2>
-	
-		<% 
+
+		<%
 			String erreur = (String) request.getAttribute("erreur");
-			if (erreur != null) { 
+			if (erreur != null) {
 		%>
 			<div class="error-box">
 				<%= erreur %>
 			</div>
-		<% 
-			} 
+		<%
+			}
 		%>
-		
+
 		<form method="post" action="login">
 			<input type="text" id="mail" name="mail" placeholder="Adiresy mailaka" required>
 			<input type="password" id="password" name="password" placeholder="Hafatra miafina" required>
 			<input type="submit" value="Miditra">
 		</form>
+
+		<div class="link">
+			Tsy manana kaonty ? <a href="register">Misoratra</a>
+		</div>
 	</div>
 
 </body>

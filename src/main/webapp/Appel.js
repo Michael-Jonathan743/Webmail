@@ -1,122 +1,101 @@
-let pc;
-let localStream;
-let ws;
+const { UserAgent, Inviter, SessionState } = SIP;
 
-const MY_USER = window.MY_USER;
-const TARGET_USER = window.TARGET_USER;
-let currentTarget = TARGET_USER;
-const WS_URL = "ws://" + window.SERVER_IP + ":8080/Webmail/signal";
+const MY_EXTENSION = window.MY_EXTENSION;
+const MY_PASSWORD = window.MY_PASSWORD;
+const ASTERISK_WS = window.ASTERISK_WS;
+const TARGET_EXTENSION = window.TARGET_EXTENSION;
+
+let userAgent;
+let currentSession;
 
 function setStatus(msg) {
 	document.getElementById("status").innerText = "Toe-javatra : " + msg;
 }
 
-function connectWebSocket() {
-	ws = new WebSocket(WS_URL + "?user=" + MY_USER);
-
-	ws.onopen = () => {
-		setStatus("Tafirahy am serveur (" + MY_USER + ")");
-	};
-
-	ws.onmessage = async (event) => {
-		const data = event.data;
-		
-		const firstPipe = data.indexOf("|");
-		if (firstPipe === -1) return;
-		const sender = data.substring(0, firstPipe);
-
-		if (sender === "error") {
-			setStatus("Erreur : Tsy connecte ilay olona.");
-			return;
+// 1. Créer le UserAgent SIP
+userAgent = new UserAgent({
+	uri: SIP.UserAgent.makeURI("sip:" + MY_EXTENSION + "@" + ASTERISK_WS.split(":")[1]),
+	transportOptions: {
+		server: ASTERISK_WS
+	},
+	authorizationUsername: MY_EXTENSION,
+	authorizationPassword: MY_PASSWORD,
+	displayName: MY_EXTENSION,
+	sessionDescriptionHandlerFactoryOptions: {
+		peerConnectionConfiguration: {
+			iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 		}
+	}
+});
 
-		const rest = data.substring(firstPipe + 1);
-		const secondPipe = rest.indexOf("|");
-		if (secondPipe === -1) return;
-		const type = rest.substring(0, secondPipe);
-		
-		const payload = JSON.parse(rest.substring(secondPipe + 1));
-
-		if (type === "offer") {
-			currentTarget = sender;
-			setStatus("Antso avy amin'i " + sender + "...");
-			
-			await pc.setRemoteDescription(new RTCSessionDescription(payload));
-			const answer = await pc.createAnswer();
-			
-			await pc.setLocalDescription(answer);
-			ws.send(currentTarget + "|answer|" + JSON.stringify(answer));
+// 2. Gérer les appels entrants (le pop-up !)
+userAgent.delegate = {
+	onInvite(invitation) {
+		const accept = confirm("Antso avy amin'i " + invitation.remoteIdentity.uri.user + ". Voaray ?");
+		if (accept) {
+			currentSession = invitation;
+			invitation.accept({
+				sessionDescriptionHandlerOptions: {
+					constraints: { audio: true, video: true }
+				}
+			});
+			attachRemoteVideo(invitation);
+			document.getElementById("hangupButton").disabled = false;
 			setStatus("Antso voaray");
+		} else {
+			invitation.reject();
 		}
-		else if (type === "answer") {
-			await pc.setRemoteDescription(new RTCSessionDescription(payload));
-			setStatus("Eo am-piantsoana...");
-		}
-		else if (type === "ice") {
-			try {
-				await pc.addIceCandidate(new RTCIceCandidate(payload));
-			} catch (e) {
-				console.warn("Erreur ICE :", e);
-			}
-		}
-		else if (type === "hangup") {
-			hangup();
-		}
-	};
-}
+	}
+};
 
-function initPeerConnection() {
-	pc = new RTCPeerConnection({
-		iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+// 3. Enregistrement auprès d'Asterisk
+userAgent.register().then(() => {
+	setStatus("Tafirahy (" + MY_EXTENSION + ")");
+}).catch(err => {
+	setStatus("Erreur enregistrement : " + err.message);
+});
+
+// 4. Démarrer un appel
+document.getElementById("callButton").onclick = async () => {
+	const targetUri = SIP.UserAgent.makeURI("sip:" + TARGET_EXTENSION + "@" + ASTERISK_WS.split(":")[1]);
+	const inviter = new Inviter(userAgent, targetUri, {
+		sessionDescriptionHandlerOptions: {
+			constraints: { audio: true, video: true }
+		}
 	});
 
-	pc.onicecandidate = (event) => {
-		if (event.candidate) {
-			ws.send(currentTarget + "|ice|" + JSON.stringify(event.candidate));
+	currentSession = inviter;
+	attachLocalVideo(inviter);
+	attachRemoteVideo(inviter);
+
+	inviter.stateChange.addListener((state) => {
+		if (state === SessionState.Established) {
+			setStatus("Antso mifandray");
+			document.getElementById("callButton").disabled = true;
+			document.getElementById("hangupButton").disabled = false;
+		} else if (state === SessionState.Terminated) {
+			hangup();
 		}
-	};
+	});
 
-	pc.ontrack = (event) => {
-		document.getElementById("remoteVideo").srcObject = event.streams[0];
-	};
+	await inviter.invite();
+	setStatus("Eo am-piantsoana...");
+};
 
-	pc.onconnectionstatechange = () => {
-		setStatus("Fifandraisana : " + pc.connectionState);
-	};
-}
-
-async function startCall() {
-	try {
-		localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-		document.getElementById("localVideo").srcObject = localStream;
-
-		localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
-
-		const offer = await pc.createOffer();
-		await pc.setLocalDescription(offer);
-		ws.send(currentTarget + "|offer|" + JSON.stringify(offer));
-
-		document.getElementById("callButton").disabled = true;
-		document.getElementById("hangupButton").disabled = false;
-		setStatus("Eo am-piantsoana...");
-	} catch (err) {
-		setStatus("Erreur camera : " + err.message);
-	}
-}
+// 5. Raccrocher
+document.getElementById("hangupButton").onclick = hangup;
 
 function hangup() {
-	try { ws.send(currentTarget + "|hangup|{}"); } catch (e) {}
-	
-	if (localStream) {
-		localStream.getTracks().forEach(track => track.stop());
-		localStream = null;
+	if (currentSession) {
+		try {
+			if (currentSession.state === SessionState.Established) {
+				currentSession.bye();
+			} else {
+				currentSession.cancel();
+			}
+		} catch (e) {}
+		currentSession = null;
 	}
-
-	if (pc) {
-		pc.close();
-		pc = null;
-	}
-	
 	document.getElementById("localVideo").srcObject = null;
 	document.getElementById("remoteVideo").srcObject = null;
 	document.getElementById("callButton").disabled = false;
@@ -124,10 +103,24 @@ function hangup() {
 	setStatus("Tapitra ny antso");
 }
 
-window.onload = () => {
-	connectWebSocket();
-	initPeerConnection();
+// 6. Attacher les flux vidéo
+function attachLocalVideo(session) {
+	session.sessionDescriptionHandler.on("peerConnection", (pc) => {
+		pc.ontrack = (event) => {
+			if (event.streams[0]) {
+				document.getElementById("localVideo").srcObject = event.streams[0];
+			}
+		};
+	});
+}
 
-	document.getElementById("callButton").onclick = startCall;
-	document.getElementById("hangupButton").onclick = hangup;
-};
+function attachRemoteVideo(session) {
+	session.sessionDescriptionHandler.on("peerConnection", (pc) => {
+		pc.ontrack = (event) => {
+			if (event.streams[0]) {
+				document.getElementById("remoteVideo").srcObject = event.streams[0];
+				document.getElementById("remoteName").innerText = session.remoteIdentity.uri.user;
+			}
+		};
+	});
+}

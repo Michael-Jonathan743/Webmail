@@ -1,3 +1,5 @@
+package servlet;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -36,7 +38,8 @@ public class Dossier extends HttpServlet
 		
 		String domaine = "mail." + user.getDomain();
 		
-		System.out.println("Utilisateur connecte: " + user.getUsername());
+		System.out.println("Utilisateur connecte: " + user.getNom() + " (" + user.getUsername() + ")");
+		System.out.println("Mot de passe: " + user.getPassword());
 		
 		props.put("mail.store.protocol", "imap");
 		props.put("mail.imap.host", domaine);
