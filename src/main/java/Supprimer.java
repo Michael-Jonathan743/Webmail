@@ -24,14 +24,18 @@ public class Supprimer extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		long uid= Long.parseLong(request.getParameter("id"));
-		String mon_dossier=request.getParameter("folder");
-		
+		String mon_dossier=request.getParameter("folder");		
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 		
+		if (user == null) {
+			response.sendRedirect(request.getContextPath() + "/Login.jsp");
+			return;
+		}
+		
 		try
 		{
-			Store store = Dove.recuperation_tous(user.getUsername(), user.getPassword());
+			Store store = Dove.recuperation_tous(user);
 			Folder dossier=store.getFolder(mon_dossier);
 			dossier.open(Folder.READ_WRITE);
 			UIDFolder uidFolder = (UIDFolder) dossier;

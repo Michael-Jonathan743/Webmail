@@ -39,7 +39,7 @@
 		
 		        <div class="chat-header">
 		            <h3 id="titreDiscussion">Resa-Be</h3>
-		            <a id="appelLink" href="Appel.jsp">
+		            <a id="appelLink" href="Appel.jsp?autoAnswer=true">
 						<img src="images/phone.jpeg" alt="phone" width="50">
 					</a>
 		        </div>

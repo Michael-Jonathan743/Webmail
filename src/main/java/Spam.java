@@ -22,8 +22,13 @@ public class Spam extends HttpServlet
 		
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
+		
+		if (user == null) {
+			response.sendRedirect(request.getContextPath() + "/Login.jsp");
+			return;
+		}
 
-		try (Store store = Dove.recuperation_tous(user.getUsername(), user.getPassword()))
+		try (Store store = Dove.recuperation_tous(user))
 		{
 			Folder source = store.getFolder(nomSource);
 			source.open(Folder.READ_WRITE);
@@ -34,13 +39,12 @@ public class Spam extends HttpServlet
 			Message msg = ((UIDFolder) source).getMessageByUID(uid);
 			if (msg != null)
 			{
-				// évite que le filtre le reclasse en spam
 				if (dejaSpam) msg.setFlags(new Flags("NonSpam"), true);
 
 				source.copyMessages(new Message[] { msg }, dest);
 				msg.setFlag(Flags.Flag.DELETED, true);
 			}
-			source.close(true); // true = retire les messages marqués DELETED
+			source.close(true);
 		}
 		catch (MessagingException e)
 		{

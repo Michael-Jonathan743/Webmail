@@ -11,8 +11,6 @@ public class UserManager {
 	
 	public UserManager(String chemin) {
 		this.XMLFile = chemin;
-		
-		System.out.println("Chemin MXL: " + this.XMLFile);
 	}
 	
 	public String trouverMotdepasse(String mail) {

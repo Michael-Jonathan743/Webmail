@@ -7,12 +7,16 @@ import java.util.Properties;
 public class Dove 
 {
 
-	public static Store recuperation_tous(String username, String password)throws MessagingException 
+	public static Store recuperation_tous(Utilisateur user)throws MessagingException 
 	{
 			Properties props = new Properties();
 	
+			String domain = "mail." + user.getDomain();
+			String username = user.getMail();
+			String password = user.getPassword();
+			
 	        props.put("mail.store.protocol", "imap");
-	        props.put("mail.imap.host", "localhost");
+	        props.put("mail.imap.host", domain);
 	        props.put("mail.imap.port", "143");
 	        props.put("mail.imap.ssl.enable", "false");
 	
@@ -20,7 +24,7 @@ public class Dove
 	
 	        Store store = session.getStore("imap");
 	
-	        store.connect("localhost", 143, username, password);
+	        store.connect(domain, 143, username, password);
 	        return store;
 	}
     public static Folder recuperation_dossier(String nom_dossier, Store store) throws MessagingException 

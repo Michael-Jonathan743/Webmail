@@ -16,10 +16,6 @@ function connectWebSocket() {
 
 	ws.onopen = () => {
 		setStatus("Tafirahy am serveur (" + MY_USER + ")");
-		
-		if (window.AUTO_ANSWER) {
-			startCall();
-		}
 	};
 
 	ws.onmessage = async (event) => {

@@ -16,15 +16,26 @@
 		long idMessage= Long.parseLong(request.getParameter("id"));
 		String nom_folder= request.getParameter("folder");
 		
+		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
+		
+		if (user == null) {
+			response.sendRedirect(request.getContextPath() + "/Login.jsp");
+			return;
+		}
+		
+		String domain = "mail." + user.getDomain();
+		String username = user.getMail();
+		String password = user.getPassword();
+		
 		Properties props = new Properties();
 		props.put("mail.store.protocol", "imap");
-		props.put("mail.imap.host", "mail.joestar.mg");
+		props.put("mail.imap.host", domain);
 		props.put("mail.imap.port", "143");
 		props.put("mail.imap.ssl.enable", "false");
 		
 		Session sessionMail = Session.getInstance(props);
 		Store store = sessionMail.getStore("imap");
-		store.connect("localhost", 143,  "jonathan", "foufoune doree");
+		store.connect(domain, 143, username, password);
 		
 		Folder folder = store.getFolder(nom_folder);
 		folder.open(Folder.READ_ONLY);

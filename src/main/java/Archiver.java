@@ -33,12 +33,9 @@ public class Archiver extends HttpServlet {
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 		
-//		System.out.println("Mail: " + user.getMail());
-//		System.out.println("Name: " + user.getUsername());
-		
 		try
 		{
-			Store store = Dove.recuperation_tous(user.getUsername(), user.getPassword());
+			Store store = Dove.recuperation_tous(user);
 			Folder dossier=store.getFolder(mon_dossier);
 			dossier.open(Folder.READ_WRITE);
 			UIDFolder uidFolder = (UIDFolder) dossier;

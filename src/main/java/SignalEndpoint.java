@@ -22,7 +22,7 @@ public class SignalEndpoint {
 		
 		String user = query.substring("user=".length());
 		sessions.put(user, session);
-		System.out.println("Utilisateur connecte : " + user);
+		System.out.println("Utilisateur connecte au server endpoint: " + user);
 	}
 
 	@OnMessage

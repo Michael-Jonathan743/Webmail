@@ -1,0 +1,18 @@
+;
+; BIND data file for mialy.mg
+;
+$TTL    604800
+@       IN      SOA     ns.brady.mg. root.brady.mg. (
+                              3         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+
+; Enregistrement NS
+@	IN      NS      ns1.brady.mg.
+@	IN	MX	10 mail.brady.mg.
+
+ns1	IN	A	10.80.51.207
+mail	IN	A	10.80.51.93 ; IP an brady no atao eto

@@ -1,0 +1,18 @@
+;
+; BIND data file for mialy.mg
+;
+$TTL    604800
+@       IN      SOA     ns.mialy.mg. root.mialy.mg. (
+                              3         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+
+; Enregistrement NS
+@	IN      NS      ns1.mialy.mg.
+@	IN	MX	10 mail.mialy.mg.
+
+ns1	IN	A	10.80.51.207
+mail	IN	A	10.80.51.116 ; IP an server mail an mialy no atao eto

@@ -1,4 +1,3 @@
-import jakarta.mail.Flags;
 import jakarta.mail.Folder;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
@@ -33,21 +32,26 @@ public class Favorite extends HttpServlet {
 		HttpSession session = request.getSession();
 		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 		
-		System.out.println("Mail: " + user.getMail());
-		System.out.println("Name: " + user.getUsername());
+		if (user == null) {
+			response.sendRedirect(request.getContextPath() + "/Login.jsp");
+			return;
+		}
 		
 		try
 		{
-			Store store = Dove.recuperation_tous(user.getUsername(), user.getPassword());
+			Store store = Dove.recuperation_tous(user);
 			Folder dossier=store.getFolder(mon_dossier);
 			dossier.open(Folder.READ_WRITE);
 			UIDFolder uidFolder = (UIDFolder) dossier;
 			Message msg= uidFolder.getMessageByUID(uid);
 			
-			Folder archive = store.getFolder("INBOX.Favorites");
-			archive.open(Folder.READ_WRITE);
-			dossier.copyMessages(new Message[]{msg}, archive);
-			archive.close(true);			
+			Folder favoris = store.getFolder("INBOX.Favorites");
+			favoris.open(Folder.READ_WRITE);
+			
+			
+			
+			dossier.copyMessages(new Message[]{msg}, favoris);
+			favoris.close(true);			
 			
 			dossier.close(true);
             store.close();

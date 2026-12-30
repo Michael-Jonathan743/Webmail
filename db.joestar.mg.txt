@@ -1,0 +1,21 @@
+;
+; BIND data file for joestar.mg
+;
+$TTL    604800
+@       IN      SOA     ns.joestar.mg. root.joestar.mg. (
+                              3         ; Serial (incrémentez à chaque modif)
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+
+; Enregistrement NS
+@	IN	NS	ns.joestar.mg.
+; Enregistrement MX
+@       IN      MX      10 mail.joestar.mg.
+
+; Enregistrements A (Nom -> IP)
+ns	IN	A	10.80.51.207
+mail	IN	A	10.80.51.207
+@	IN	A	10.80.51.207

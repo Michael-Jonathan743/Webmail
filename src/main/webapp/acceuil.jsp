@@ -55,7 +55,7 @@
 					<input type="hidden" name="nom" id="nomMail">
 			</form>
 			<div class="folderHeader">
-				<h2><%=folder%></h2>
+				<h2><%=folder%> de <%= myUsername %></h2>
 				<a href="chat.jsp?pseudo=<%= URLEncoder.encode(myUsername, "UTF-8") %>">
 					<img class="chaticon" alt="Chat" src="images/chat.png">
 				</a>
@@ -138,7 +138,7 @@
 								</button>           	
 							</form>
 							
-							<a href="Appel.jsp?to=<%= URLEncoder.encode(fromUser, "UTF-8") %>">
+							<a href="Appel.jsp?to=<%= URLEncoder.encode(fromUser, "UTF-8") %>&autoAnswer=true">
 								<img src="images/phone.jpeg" alt="phone" class="icon">
 							</a>
 						</div>

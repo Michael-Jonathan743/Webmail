@@ -27,22 +27,24 @@ public class Dossier extends HttpServlet
 		Utilisateur user = (Utilisateur) sessionHttp.getAttribute("utilisateur");
 		
 		if (user == null) {
-			response.sendRedirect("Login.jsp");
+			response.sendRedirect(request.getContextPath() + "/Login.jsp");
 			return;
 		}
 		
 		String dossier= request.getParameter("folder");
 		Properties props = new Properties();
 		
-		String domaine = "mail." + user.getDomain()
-;
+		String domaine = "mail." + user.getDomain();
+		
+		System.out.println("Utilisateur connecte: " + user.getUsername());
+		
 		props.put("mail.store.protocol", "imap");
 		props.put("mail.imap.host", domaine);
 		props.put("mail.imap.port", "143");
 		props.put("mail.imap.ssl.enable", "false");
 		Session session = Session.getInstance(props);
 		
-		String username = user.getUsername();
+		String username = user.getMail();
 		String password=user.getPassword();
 		
 		try {
@@ -71,6 +73,13 @@ public class Dossier extends HttpServlet
 			}
 
 			Message[] messages = folder.getMessages();
+			
+			for (int i = 0, j = messages.length - 1; i < j; i++, j--) {
+			    Message tmp = messages[i];
+			    messages[i] = messages[j];
+			    messages[j] = tmp;
+			}
+
 			request.setAttribute("messages", messages);
 			request.setAttribute("mailFolder", folder);
 			request.getRequestDispatcher("acceuil.jsp").forward(request, response);
