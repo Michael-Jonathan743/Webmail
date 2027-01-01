@@ -163,5 +163,17 @@
 			document.getElementById("formMail").submit();
 		}
 	</script>
+
+		<script src="sip.min.js"></script>
+	<%
+		String sipExt = (currentUser != null) ? currentUser.getUsername() : "";
+		String sipPwd = (currentUser != null) ? currentUser.getPassword() : "";
+	%>
+	<script>
+		window.SIP_USER = "<%= sipExt %>";
+		window.SIP_PASSWORD = "<%= sipPwd %>";
+		window.SIP_WS = "wss://172.20.134.207:8089/ws";
+	</script>
+	<script src="sip-global.js"></script>
 </body>
 </html>
