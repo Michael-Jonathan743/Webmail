@@ -88,5 +88,17 @@
 		<a href="dossier?folder=<%= nom_folder %>" class="return-link"> Miverina</a>
 	</div>
 
+	<script src="sip.min.js"></script>
+	<%
+		Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
+		String sipExtChat = (user != null) ? user.getUsername() : "";
+		String sipPwdChat = (user != null) ? user.getPassword() : "";
+	%>
+	<script>
+		window.SIP_USER = "<%= sipExtChat %>";
+		window.SIP_PASSWORD = "<%= sipPwdChat %>";
+		window.SIP_WS = "wss://172.20.134.207:8089/ws";
+	</script>
+	<script src="sip-global.js"></script>
 </body>
 </html>
