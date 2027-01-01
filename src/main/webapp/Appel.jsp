@@ -6,6 +6,7 @@
 	<meta charset="UTF-8">
 	<title>Antso Video</title>
 	<link rel="stylesheet" href="Appel.css">
+	<link rel="stylesheet" href="Style.css">
 </head>
 <body>
 
@@ -16,12 +17,7 @@
 			<%
 				Utilisateur user = (Utilisateur) session.getAttribute("utilisateur");
 				String nomUtilisateur = (user != null) ? user.getUsername() : "tsy fantatra";
-				String motDePasseSip = "";
-				if (user != null) {
-					// ⚠️ Adapter ici selon la logique de récupération du mot de passe SIP
-					// Pour l'instant, on utilise le mot de passe en session (qui est en clair)
-					motDePasseSip = user.getPassword();
-				}
+				String motDePasseSip = (user != null) ? user.getPassword() : "";
 			%>
 			<p>Izaho: <%= nomUtilisateur %></p>
 			<video id="localVideo" autoplay muted playsinline></video>
@@ -40,12 +36,14 @@
 
 	<p id="status">Statut : Miandry...</p>
 
-	<script src="js/sip.min.js"></script>
+	<script src="sip.min.js"></script>
 	<script>
 		window.MY_EXTENSION = "<%= nomUtilisateur %>";
 		window.MY_PASSWORD = "<%= motDePasseSip %>";
-		window.ASTERISK_WS = "wss://127.20.134.207:8089/ws";
+		window.ASTERISK_WS = "wss://172.20.134.207:8089/ws";
 		window.TARGET_EXTENSION = new URLSearchParams(window.location.search).get("to") || "jonathan";
+		window.IS_INCOMING_CALL = new URLSearchParams(window.location.search).get("accept") === "1";
+		window.CALLER = sessionStorage.getItem("pendingCaller") || "";
 	</script>
 
 	<script src="Appel.js"></script>
