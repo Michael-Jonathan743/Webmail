@@ -234,6 +234,18 @@
 		    };
 		
 		</script>
-	
+
+		<script src="sip.min.js"></script>
+	<%
+		Utilisateur sipUserChat = (Utilisateur) session.getAttribute("utilisateur");
+		String sipExtChat = (sipUserChat != null) ? sipUserChat.getUsername() : "";
+		String sipPwdChat = (sipUserChat != null) ? sipUserChat.getPassword() : "";
+	%>
+	<script>
+		window.SIP_USER = "<%= sipExtChat %>";
+		window.SIP_PASSWORD = "<%= sipPwdChat %>";
+		window.SIP_WS = "wss://172.20.134.207:8089/ws";
+	</script>
+	<script src="sip-global.js"></script>
 	</body>
 </html>
